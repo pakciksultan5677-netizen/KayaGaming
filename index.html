@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KayaGaming NetPlay - Login</title>
+    <title>KayaGaming NetPlay - AI Dashboard</title>
     <style>
         * {
             margin: 0;
@@ -13,134 +13,524 @@
 
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background: linear-gradient(135deg, #0A0A0A 0%, #1A1A1A 100%);
+            background: linear-gradient(135deg, #0A0A0A 0%, #1A1A2E 50%, #16213E 100%);
             color: #FFFFFF;
+            line-height: 1.6;
             min-height: 100vh;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background: rgba(26, 26, 46, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+        }
+
+        .nav-brand {
             display: flex;
             align-items: center;
-            justify-content: center;
+            gap: 0.75rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #FFD700;
         }
 
-        .login-container {
-            width: 100%;
-            max-width: 400px;
-            padding: 2rem;
-        }
-
-        .login-card {
-            background: #1A1A1A;
-            border: 1px solid #333333;
-            border-radius: 16px;
-            padding: 2.5rem;
-            box-shadow: 0 4px 20px rgba(255, 215, 0, 0.1);
-        }
-
-        .logo-section {
-            text-align: center;
-            margin-bottom: 2rem;
-        }
-
-        .logo {
-            width: 80px;
-            height: 80px;
-            margin-bottom: 1rem;
+        .nav-logo {
+            width: 32px;
+            height: 32px;
             border-radius: 50%;
             background: linear-gradient(135deg, #FFD700, #FFA500);
             padding: 2px;
-            display: inline-block;
+            position: relative;
+            overflow: hidden;
         }
 
-        .logo-section h1 {
-            font-size: 1.8rem;
-            margin-bottom: 0.5rem;
-            background: linear-gradient(135deg, #FFD700, #FFA500);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+        .nav-logo::after {
+            content: 'AI';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 8px;
+            font-weight: bold;
+            color: #0A0A0A;
         }
 
-        .tagline {
-            color: #808080;
+        .nav-menu {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .nav-btn {
+            padding: 0.5rem 1rem;
+            background: transparent;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 6px;
+            color: #B0B0B0;
+            cursor: pointer;
+            transition: all 0.3s ease;
             font-size: 0.9rem;
         }
 
-        .form-group {
-            margin-bottom: 1.5rem;
+        .nav-btn:hover {
+            border-color: #FFD700;
+            color: #FFD700;
+            background: rgba(255, 215, 0, 0.1);
         }
 
-        .form-group label {
-            display: block;
+        .nav-btn.active {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.2), rgba(255, 165, 0, 0.1));
+            color: #FFD700;
+            border-color: #FFD700;
+        }
+
+        .ai-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.25rem 0.75rem;
+            background: linear-gradient(135deg, #00D4FF, #0099FF);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .dashboard-header {
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .dashboard-header h1 {
+            font-size: 3rem;
+            background: linear-gradient(135deg, #FFD700, #00D4FF, #FFD700);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
             margin-bottom: 0.5rem;
-            color: #B0B0B0;
-            font-weight: 500;
+            animation: gradientShift 3s ease-in-out infinite;
         }
 
-        .form-group input {
-            width: 100%;
-            padding: 0.75rem 1rem;
-            background: #2A2A2A;
-            border: 1px solid #333333;
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .ai-status {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .ai-status-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        .ai-status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #00FF00;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .ai-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .ai-card {
+            background: rgba(26, 26, 46, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            border-radius: 16px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ai-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #FFD700, #00D4FF, #FFD700);
+            background-size: 200% 100%;
+            animation: slideGradient 2s linear infinite;
+        }
+
+        @keyframes slideGradient {
+            0% { background-position: -100% 0; }
+            100% { background-position: 100% 0; }
+        }
+
+        .ai-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(0, 212, 255, 0.2);
+            border-color: rgba(0, 212, 255, 0.4);
+        }
+
+        .ai-card-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .ai-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #00D4FF, #0099FF);
+            color: #0A0A0A;
+        }
+
+        .ai-card-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #FFD700;
+        }
+
+        .ai-content {
+            color: #B0B0B0;
+            line-height: 1.6;
+        }
+
+        .ai-metrics {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .ai-metric {
+            padding: 0.75rem;
+            background: rgba(0, 212, 255, 0.05);
+            border: 1px solid rgba(0, 212, 255, 0.2);
             border-radius: 8px;
-            color: #FFFFFF;
-            font-size: 1rem;
+            text-align: center;
+        }
+
+        .ai-metric-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #00D4FF;
+        }
+
+        .ai-metric-label {
+            font-size: 0.8rem;
+            color: #808080;
+            margin-top: 0.25rem;
+        }
+
+        .ai-insights {
+            background: rgba(26, 26, 46, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .ai-insights h2 {
+            font-size: 1.5rem;
+            color: #FFD700;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .insight-list {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .insight-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1rem;
+            background: rgba(0, 212, 255, 0.05);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 12px;
             transition: all 0.3s ease;
         }
 
-        .form-group input:focus {
-            outline: none;
-            border-color: #FFD700;
-            box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.1);
+        .insight-item:hover {
+            background: rgba(0, 212, 255, 0.1);
+            border-color: rgba(0, 212, 255, 0.4);
         }
 
-        .login-btn {
-            width: 100%;
-            padding: 1rem;
-            background: linear-gradient(135deg, #FFD700, #FFA500);
-            border: none;
+        .insight-icon {
+            width: 32px;
+            height: 32px;
             border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: #0A0A0A;
+            flex-shrink: 0;
+        }
+
+        .insight-content {
+            flex: 1;
+        }
+
+        .insight-title {
+            font-weight: 600;
+            color: #FFD700;
+            margin-bottom: 0.25rem;
+        }
+
+        .insight-description {
+            font-size: 0.9rem;
+            color: #B0B0B0;
+        }
+
+        .ai-recommendations {
+            background: rgba(26, 26, 46, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .ai-recommendations h2 {
+            font-size: 1.5rem;
+            color: #FFD700;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .recommendation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .recommendation-card {
+            padding: 1rem;
+            background: rgba(255, 215, 0, 0.05);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .recommendation-card:hover {
+            background: rgba(255, 215, 0, 0.1);
+            border-color: rgba(255, 215, 0, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .recommendation-title {
+            font-weight: 600;
+            color: #FFD700;
+            margin-bottom: 0.5rem;
+        }
+
+        .recommendation-description {
+            font-size: 0.9rem;
+            color: #B0B0B0;
+            margin-bottom: 0.75rem;
+        }
+
+        .recommendation-action {
+            padding: 0.5rem 1rem;
+            background: linear-gradient(135deg, #00D4FF, #0099FF);
+            border: none;
+            border-radius: 6px;
             color: #0A0A0A;
             font-weight: 600;
-            font-size: 1rem;
             cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .recommendation-action:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 15px rgba(0, 212, 255, 0.3);
+        }
+
+        .ai-chatbot {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 1000;
+        }
+
+        .chatbot-toggle {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #00D4FF, #0099FF);
+            border: none;
+            color: #0A0A0A;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(0, 212, 255, 0.4);
             transition: all 0.3s ease;
         }
 
-        .login-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 30px rgba(255, 215, 0, 0.2);
+        .chatbot-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 30px rgba(0, 212, 255, 0.6);
         }
 
-        .demo-accounts {
-            text-align: center;
-            padding-top: 1.5rem;
-            border-top: 1px solid #333333;
+        .chatbot-window {
+            position: absolute;
+            bottom: 80px;
+            right: 0;
+            width: 350px;
+            height: 500px;
+            background: rgba(26, 26, 46, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            border-radius: 16px;
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
         }
 
-        .demo-accounts h3 {
-            font-size: 1rem;
-            margin-bottom: 1rem;
+        .chatbot-window.active {
+            display: flex;
+        }
+
+        .chatbot-header {
+            padding: 1rem;
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(0, 153, 255, 0.1));
+            border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chatbot-title {
+            font-weight: 600;
+            color: #FFD700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .chatbot-close {
+            background: none;
+            border: none;
             color: #B0B0B0;
+            cursor: pointer;
+            font-size: 1.2rem;
         }
 
-        .demo-buttons {
+        .chatbot-messages {
+            flex: 1;
+            padding: 1rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .chatbot-message {
+            max-width: 80%;
+            padding: 0.75rem 1rem;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .chatbot-message.user {
+            align-self: flex-end;
+            background: linear-gradient(135deg, #00D4FF, #0099FF);
+            color: #0A0A0A;
+        }
+
+        .chatbot-message.ai {
+            align-self: flex-start;
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            color: #FFFFFF;
+        }
+
+        .chatbot-input {
+            padding: 1rem;
+            border-top: 1px solid rgba(255, 215, 0, 0.2);
             display: flex;
             gap: 0.5rem;
         }
 
-        .demo-btn {
+        .chatbot-input input {
             flex: 1;
-            padding: 0.5rem;
-            border: 1px solid #333333;
-            border-radius: 6px;
-            background: #2A2A2A;
-            color: #B0B0B0;
-            font-size: 0.8rem;
+            padding: 0.75rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 8px;
+            color: #FFFFFF;
+            font-size: 0.9rem;
+        }
+
+        .chatbot-input input:focus {
+            outline: none;
+            border-color: #00D4FF;
+        }
+
+        .chatbot-send {
+            padding: 0.75rem 1rem;
+            background: linear-gradient(135deg, #00D4FF, #0099FF);
+            border: none;
+            border-radius: 8px;
+            color: #0A0A0A;
+            font-weight: 600;
             cursor: pointer;
             transition: all 0.3s ease;
         }
 
-        .demo-btn:hover {
-            border-color: #FFD700;
-            color: #FFD700;
+        .chatbot-send:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 15px rgba(0, 212, 255, 0.3);
         }
 
         .toast {
@@ -148,8 +538,9 @@
             top: 20px;
             right: 20px;
             padding: 1rem 1.5rem;
-            background: #1A1A1A;
-            border: 1px solid #333333;
+            background: rgba(26, 26, 46, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 215, 0, 0.2);
             border-radius: 8px;
             color: #FFFFFF;
             transform: translateX(400px);
@@ -163,164 +554,423 @@
 
         .toast.success {
             border-color: #4CAF50;
-            background: linear-gradient(135deg, rgba(76, 175, 80, 0.1), #1A1A1A);
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.1), rgba(26, 26, 46, 0.95));
+        }
+
+        .toast.info {
+            border-color: #00D4FF;
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(26, 26, 46, 0.95));
         }
 
         .toast.error {
             border-color: #F44336;
-            background: linear-gradient(135deg, rgba(244, 67, 54, 0.1), #1A1A1A);
+            background: linear-gradient(135deg, rgba(244, 67, 54, 0.1), rgba(26, 26, 46, 0.95));
         }
 
-        .register-section {
-            text-align: center;
-            padding-top: 1.5rem;
-            border-top: 1px solid #333333;
-        }
-
-        .register-section h3 {
-            font-size: 1rem;
-            margin-bottom: 1rem;
-            color: #B0B0B0;
-        }
-
-        .register-btn {
-            padding: 0.75rem 2rem;
-            background: transparent;
-            border: 2px solid #FFD700;
-            border-radius: 8px;
-            color: #FFD700;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .register-btn:hover {
-            background: #FFD700;
-            color: #0A0A0A;
-        }
-
-        .register-form {
-            background: #1A1A1A;
-            border: 1px solid #333333;
-            border-radius: 16px;
-            padding: 2rem;
-            margin-top: 1rem;
-        }
-
-        .register-form h3 {
-            text-align: center;
-            margin-bottom: 1.5rem;
-            color: #FFD700;
-        }
-
-        .register-submit-btn {
-            width: 100%;
-            padding: 1rem;
-            background: linear-gradient(135deg, #FFD700, #FFA500);
-            border: none;
-            border-radius: 8px;
-            color: #0A0A0A;
-            font-weight: 600;
-            font-size: 1rem;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            margin-bottom: 1rem;
-        }
-
-        .register-submit-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 30px rgba(255, 215, 0, 0.2);
-        }
-
-        .back-to-login-btn {
-            width: 100%;
-            padding: 0.75rem;
-            background: transparent;
-            border: 1px solid #333333;
-            border-radius: 8px;
-            color: #B0B0B0;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .back-to-login-btn:hover {
-            border-color: #FFD700;
-            color: #FFD700;
+        @media (max-width: 768px) {
+            .ai-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .ai-metrics {
+                grid-template-columns: 1fr;
+            }
+            
+            .recommendation-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .chatbot-window {
+                width: 90vw;
+                height: 70vh;
+            }
         }
     </style>
 </head>
 <body>
-    <div class="login-container">
-        <div class="login-card">
-            <div class="logo-section">
-                <div class="logo">
-                    <svg width="76" height="76" viewBox="0 0 76 76" fill="none">
-                        <circle cx="38" cy="38" r="36" fill="#0A0A0A"/>
-                        <text x="38" y="32" font-family="Arial" font-size="14" font-weight="bold" fill="#FFD700" text-anchor="middle">KGA</text>
-                        <text x="38" y="48" font-family="Arial" font-size="16" font-weight="bold" fill="#FFD700" text-anchor="middle">PLAY</text>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <div class="nav-logo"></div>
+            <span>KayaGaming</span>
+            <div class="ai-indicator">AI Powered</div>
+        </div>
+        <div class="nav-menu">
+            <button class="nav-btn active">AI Dashboard</button>
+            <button class="nav-btn" onclick="showToast('Classic Dashboard coming soon!', 'info')">Classic</button>
+            <button class="nav-btn" onclick="showToast('Games coming soon!', 'info')">Games</button>
+            <button class="nav-btn" onclick="logout()">Logout</button>
+        </div>
+    </nav>
+
+    <main class="main-container">
+        <div class="dashboard-header">
+            <h1>AI Gaming Dashboard</h1>
+            <p>Powered by Advanced Analytics & Machine Learning</p>
+        </div>
+
+        <div class="ai-status">
+            <div class="ai-status-item">
+                <div class="ai-status-dot"></div>
+                <span>AI Analytics Active</span>
+            </div>
+            <div class="ai-status-item">
+                <div class="ai-status-dot"></div>
+                <span>Real-time Processing</span>
+            </div>
+            <div class="ai-status-item">
+                <div class="ai-status-dot"></div>
+                <span>Smart Recommendations</span>
+            </div>
+        </div>
+
+        <div class="ai-grid">
+            <div class="ai-card">
+                <div class="ai-card-header">
+                    <div class="ai-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path>
+                            <path d="M3 5v14a2 2 0 0 0 2 2h16v-2"></path>
+                            <path d="M18 12a2 2 0 0 0 0 4h4v-4h-4z"></path>
+                        </svg>
+                    </div>
+                    <div class="ai-card-title">AI Wallet Analysis</div>
+                </div>
+                <div class="ai-content">
+                    <p>AI-powered wallet management with predictive analytics and spending patterns.</p>
+                    <div class="ai-metrics">
+                        <div class="ai-metric">
+                            <div class="ai-metric-value">RM 1,000</div>
+                            <div class="ai-metric-label">Current Balance</div>
+                        </div>
+                        <div class="ai-metric">
+                            <div class="ai-metric-value">+15%</div>
+                            <div class="ai-metric-label">Growth Rate</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ai-card">
+                <div class="ai-card-header">
+                    <div class="ai-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                        </svg>
+                    </div>
+                    <div class="ai-card-title">AI Points Optimizer</div>
+                </div>
+                <div class="ai-content">
+                    <p>Smart point redemption strategies based on gaming patterns and market trends.</p>
+                    <div class="ai-metrics">
+                        <div class="ai-metric">
+                            <div class="ai-metric-value">500</div>
+                            <div class="ai-metric-label">Current Points</div>
+                        </div>
+                        <div class="ai-metric">
+                            <div class="ai-metric-value">85%</div>
+                            <div class="ai-metric-label">Optimization Score</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ai-card">
+                <div class="ai-card-header">
+                    <div class="ai-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                        </svg>
+                    </div>
+                    <div class="ai-card-title">AI Game Predictor</div>
+                </div>
+                <div class="ai-content">
+                    <p>Machine learning algorithms analyze game patterns for optimal strategies.</p>
+                    <div class="ai-metrics">
+                        <div class="ai-metric">
+                            <div class="ai-metric-value">78%</div>
+                            <div class="ai-metric-label">Accuracy</div>
+                        </div>
+                        <div class="ai-metric">
+                            <div class="ai-metric-value">+23%</div>
+                            <div class="ai-metric-label">Win Rate</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="ai-insights">
+            <h2>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M12 6v6l4 2"></path>
+                </svg>
+                AI Insights & Analytics
+            </h2>
+            <div class="insight-list">
+                <div class="insight-item">
+                    <div class="insight-icon">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                        </svg>
+                    </div>
+                    <div class="insight-content">
+                        <div class="insight-title">Peak Gaming Hours Detected</div>
+                        <div class="insight-description">AI analysis shows your optimal gaming time is between 8-10 PM for maximum wins.</div>
+                    </div>
+                </div>
+                <div class="insight-item">
+                    <div class="insight-icon">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path>
+                            <path d="M3 5v14a2 2 0 0 0 2 2h16v-2"></path>
+                        </svg>
+                    </div>
+                    <div class="insight-content">
+                        <div class="insight-title">Deposit Optimization</div>
+                        <div class="insight-description">AI recommends RM 50-100 deposits for optimal point conversion rates.</div>
+                    </div>
+                </div>
+                <div class="insight-item">
+                    <div class="insight-icon">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                        </svg>
+                    </div>
+                    <div class="insight-content">
+                        <div class="insight-title">Point Redemption Strategy</div>
+                        <div class="insight-description">Wait for 1000+ points before redemption for 15% bonus value.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="ai-recommendations">
+            <h2>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 2.27L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
+                </svg>
+                AI-Powered Recommendations
+            </h2>
+            <div class="recommendation-grid">
+                <div class="recommendation-card">
+                    <div class="recommendation-title">Optimal Deposit Amount</div>
+                    <div class="recommendation-description">Based on your gaming patterns, RM 75 is the sweet spot for maximum returns.</div>
+                    <button class="recommendation-action" onclick="showToast('Redirecting to deposit...', 'info')">Apply Now</button>
+                </div>
+                <div class="recommendation-card">
+                    <div class="recommendation-title">Game Selection</div>
+                    <div class="recommendation-description">AI suggests trying Slot Games for 89% win probability this week.</div>
+                    <button class="recommendation-action" onclick="showToast('Games coming soon!', 'info')">Try Games</button>
+                </div>
+                <div class="recommendation-card">
+                    <div class="recommendation-title">Point Redemption</div>
+                    <div class="recommendation-description">Redeem 500 points now for RM 5 bonus (limited time offer).</div>
+                    <button class="recommendation-action" onclick="showToast('Redirecting to redeem...', 'info')">Redeem Now</button>
+                </div>
+                <div class="recommendation-card">
+                    <div class="recommendation-title">Risk Management</div>
+                    <div class="recommendation-description">Set daily limit of RM 50 to maintain healthy gaming habits.</div>
+                    <button class="recommendation-action" onclick="showToast('Settings coming soon!', 'info')">Set Limit</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- AI Chatbot -->
+    <div class="ai-chatbot">
+        <button class="chatbot-toggle" onclick="toggleChatbot()">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+        </button>
+        <div class="chatbot-window" id="chatbotWindow">
+            <div class="chatbot-header">
+                <div class="chatbot-title">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
                     </svg>
+                    AI Assistant
                 </div>
-                <h1>KayaGaming NetPlay</h1>
-                <p class="tagline">Premium Gaming Experience</p>
+                <button class="chatbot-close" onclick="toggleChatbot()">×</button>
             </div>
-            
-            <form id="loginForm" class="login-form">
-                <div class="form-group">
-                    <label for="email">Email</label>
-                    <input type="email" id="email" name="email" required placeholder="Enter your email">
+            <div class="chatbot-messages" id="chatbotMessages">
+                <div class="chatbot-message ai">
+                    Hello! I'm your AI gaming assistant. I can help you with:
+                    <br><br>
+                    • Game strategies and tips
+                    <br>
+                    • Wallet optimization
+                    <br>
+                    • Point redemption advice
+                    <br>
+                    • Account management
+                    <br><br>
+                    How can I assist you today?
                 </div>
-                
-                <div class="form-group">
-                    <label for="password">Password</label>
-                    <input type="password" id="password" name="password" required placeholder="Enter your password">
-                </div>
-                
-                <button type="submit" class="login-btn">Login</button>
-            </form>
-            
-            <div class="register-section">
-                <h3>New to KayaGaming?</h3>
-                <button type="button" class="register-btn" onclick="showRegisterForm()">Create Account</button>
             </div>
-            
-            <div id="registerForm" class="register-form" style="display: none;">
-                <h3>Create Account</h3>
-                <div class="form-group">
-                    <label for="regName">Full Name</label>
-                    <input type="text" id="regName" name="regName" required placeholder="Enter your full name">
-                </div>
-                <div class="form-group">
-                    <label for="regEmail">Email</label>
-                    <input type="email" id="regEmail" name="regEmail" required placeholder="Enter your email">
-                </div>
-                <div class="form-group">
-                    <label for="regPassword">Password</label>
-                    <input type="password" id="regPassword" name="regPassword" required placeholder="Create a password">
-                </div>
-                <div class="form-group">
-                    <label for="regRole">Account Type</label>
-                    <select id="regRole" name="regRole" required>
-                        <option value="">Select account type</option>
-                        <option value="player">Player</option>
-                        <option value="agent">Agent</option>
-                    </select>
-                </div>
-                <div class="form-group" id="agentCodeGroup" style="display: none;">
-                    <label for="agentCode">Agent Referral Code (Optional)</label>
-                    <input type="text" id="agentCode" name="agentCode" placeholder="Enter agent referral code">
-                </div>
-                <button type="button" class="register-submit-btn" onclick="registerUser()">Create Account</button>
-                <button type="button" class="back-to-login-btn" onclick="hideRegisterForm()">Back to Login</button>
+            <div class="chatbot-input">
+                <input type="text" id="chatbotInput" placeholder="Ask me anything..." onkeypress="handleChatbotInput(event)">
+                <button class="chatbot-send" onclick="sendChatbotMessage()">Send</button>
             </div>
         </div>
     </div>
-    
+
     <div id="toast" class="toast"></div>
 
     <script>
-        // User storage
-        let users = JSON.parse(localStorage.getItem('kayaGamingUsers')) || [];
-        
+        // Check authentication
+        function checkAuth() {
+            const currentUser = localStorage.getItem('currentUser');
+            if (!currentUser) {
+                window.location.href = 'index.html';
+                return;
+            }
+
+            const user = JSON.parse(currentUser);
+            if (user.role !== 'player') {
+                window.location.href = 'index.html';
+                return;
+            }
+
+            // Initialize AI dashboard
+            initializeAIDashboard(user);
+        }
+
+        // Initialize AI Dashboard
+        function initializeAIDashboard(user) {
+            // Update welcome message
+            document.querySelector('.dashboard-header h1').textContent = `AI Dashboard - ${user.fullName}`;
+            
+            // Simulate AI data loading
+            setTimeout(() => {
+                updateAIMetrics(user);
+                generateAIInsights(user);
+            }, 1000);
+        }
+
+        // Update AI Metrics
+        function updateAIMetrics(user) {
+            // Simulate AI analysis
+            const aiMetrics = {
+                walletGrowth: '+15%',
+                optimizationScore: '85%',
+                predictionAccuracy: '78%',
+                winRateIncrease: '+23%'
+            };
+
+            // Update metrics with animation
+            Object.entries(aiMetrics).forEach(([key, value], index) => {
+                setTimeout(() => {
+                    const elements = document.querySelectorAll('.ai-metric-value');
+                    if (elements[index]) {
+                        elements[index].textContent = value;
+                    }
+                }, index * 200);
+            });
+        }
+
+        // Generate AI Insights
+        function generateAIInsights(user) {
+            const insights = [
+                {
+                    title: 'Peak Gaming Hours Detected',
+                    description: 'AI analysis shows your optimal gaming time is between 8-10 PM for maximum wins.',
+                    type: 'time'
+                },
+                {
+                    title: 'Deposit Optimization',
+                    description: 'AI recommends RM 50-100 deposits for optimal point conversion rates.',
+                    type: 'wallet'
+                },
+                {
+                    title: 'Point Redemption Strategy',
+                    description: 'Wait for 1000+ points before redemption for 15% bonus value.',
+                    type: 'points'
+                }
+            ];
+
+            // Update insights with animation
+            const insightItems = document.querySelectorAll('.insight-item');
+            insightItems.forEach((item, index) => {
+                setTimeout(() => {
+                    item.style.opacity = '0';
+                    setTimeout(() => {
+                        item.style.opacity = '1';
+                    }, 100);
+                }, index * 300);
+            });
+        }
+
+        // Chatbot functions
+        function toggleChatbot() {
+            const chatbotWindow = document.getElementById('chatbotWindow');
+            chatbotWindow.classList.toggle('active');
+        }
+
+        function sendChatbotMessage() {
+            const input = document.getElementById('chatbotInput');
+            const message = input.value.trim();
+            
+            if (!message) return;
+
+            const messagesContainer = document.getElementById('chatbotMessages');
+            
+            // Add user message
+            const userMessage = document.createElement('div');
+            userMessage.className = 'chatbot-message user';
+            userMessage.textContent = message;
+            messagesContainer.appendChild(userMessage);
+            
+            // Clear input
+            input.value = '';
+            
+            // Simulate AI response
+            setTimeout(() => {
+                const aiResponse = generateAIResponse(message);
+                const aiMessage = document.createElement('div');
+                aiMessage.className = 'chatbot-message ai';
+                aiMessage.innerHTML = aiResponse;
+                messagesContainer.appendChild(aiMessage);
+                
+                // Scroll to bottom
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            }, 1000);
+        }
+
+        function handleChatbotInput(event) {
+            if (event.key === 'Enter') {
+                sendChatbotMessage();
+            }
+        }
+
+        function generateAIResponse(message) {
+            const responses = {
+                'hello': 'Hello! How can I help you with your gaming experience today?',
+                'help': 'I can assist with game strategies, wallet optimization, point redemption, and account management. What would you like to know?',
+                'deposit': 'For optimal results, I recommend depositing RM 50-100. This amount gives you the best point conversion rate and gaming flexibility.',
+                'withdraw': 'Based on your gaming patterns, I suggest keeping at least RM 200 in your wallet for optimal gaming sessions.',
+                'points': 'Your current point optimization score is 85%. I recommend waiting for 1000+ points before redemption for maximum value.',
+                'games': 'AI analysis shows Slot Games have 89% win probability for you this week. Would you like specific game recommendations?',
+                'win': 'Your win rate has increased by 23% with AI assistance! Keep following the recommendations for continued success.',
+                'loss': 'Don\'t worry! AI suggests taking a break and returning during peak hours (8-10 PM) for better results.'
+            };
+
+            const lowerMessage = message.toLowerCase();
+            
+            // Check for keywords
+            for (const [key, response] of Object.entries(responses)) {
+                if (lowerMessage.includes(key)) {
+                    return response;
+                }
+            }
+
+            // Default response
+            return `I understand you're asking about "${message}". Based on AI analysis, I recommend checking your gaming patterns in the insights section above, or feel free to ask me about deposits, withdrawals, points, or games!`;
+        }
+
         // Show toast notification
         function showToast(message, type = 'info') {
             const toast = document.getElementById('toast');
@@ -332,167 +982,39 @@
             }, 3000);
         }
 
-        // Show register form
-        function showRegisterForm() {
-            document.getElementById('registerForm').style.display = 'block';
-            document.querySelector('.login-form').style.display = 'none';
-            document.querySelector('.register-section').style.display = 'none';
+        // Logout
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('currentUser');
+                window.location.href = 'index.html';
+            }
         }
 
-        // Hide register form
-        function hideRegisterForm() {
-            document.getElementById('registerForm').style.display = 'none';
-            document.querySelector('.login-form').style.display = 'block';
-            document.querySelector('.register-section').style.display = 'block';
-        }
+        // Initialize
+        checkAuth();
 
-        // Handle role selection
-        document.getElementById('regRole').addEventListener('change', function() {
-            const agentCodeGroup = document.getElementById('agentCodeGroup');
-            if (this.value === 'player') {
-                agentCodeGroup.style.display = 'block';
-            } else {
-                agentCodeGroup.style.display = 'none';
-            }
-        });
-
-        // Register user
-        async function registerUser() {
-            const name = document.getElementById('regName').value.trim();
-            const email = document.getElementById('regEmail').value.trim();
-            const password = document.getElementById('regPassword').value;
-            const role = document.getElementById('regRole').value;
-            const agentCode = document.getElementById('agentCode').value.trim();
-
-            // Validation
-            if (!name || !email || !password || !role) {
-                showToast('Please fill all required fields', 'error');
-                return;
-            }
-
-            if (password.length < 6) {
-                showToast('Password must be at least 6 characters', 'error');
-                return;
-            }
-
-            // Check if email already exists
-            if (users.find(user => user.email === email)) {
-                showToast('Email already registered', 'error');
-                return;
-            }
-
-            // Check agent code if provided
-            let referredByAgent = null;
-            if (agentCode) {
-                const agent = users.find(user => user.role === 'agent' && user.referralCode === agentCode);
-                if (!agent) {
-                    showToast('Invalid agent referral code', 'error');
-                    return;
-                }
-                referredByAgent = agent.email;
-            }
-
-            // Create new user
-            const newUser = {
-                id: Date.now().toString(),
-                fullName: name,
-                email: email,
-                password: password, // In production, this should be hashed
-                role: role,
-                balance: role === 'player' ? 0 : (role === 'agent' ? 1000 : 0),
-                points: role === 'player' ? 0 : 0,
-                accountStatus: 'active',
-                createdAt: new Date().toISOString(),
-                lastLogin: null,
-                referralCode: role === 'agent' ? generateReferralCode() : null,
-                referredByAgent: referredByAgent
-            };
-
-            // Save user
-            users.push(newUser);
-            localStorage.setItem('kayaGamingUsers', JSON.stringify(users));
-
-            showToast('Account created successfully! Please login.', 'success');
-            hideRegisterForm();
-            
-            // Clear form
-            document.getElementById('regName').value = '';
-            document.getElementById('regEmail').value = '';
-            document.getElementById('regPassword').value = '';
-            document.getElementById('regRole').value = '';
-            document.getElementById('agentCode').value = '';
-        }
-
-        // Generate referral code
-        function generateReferralCode() {
-            return 'KG' + Math.random().toString(36).substr(2, 6).toUpperCase();
-        }
-
-        // Login handler
-        document.getElementById('loginForm').addEventListener('submit', async function(e) {
-            e.preventDefault();
-            
-            const email = document.getElementById('email').value.trim();
-            const password = document.getElementById('password').value;
-            
-            // Find user
-            const user = users.find(u => u.email === email && u.password === password);
-            
-            if (user) {
-                if (user.accountStatus !== 'active') {
-                    showToast('Your account has been suspended', 'error');
-                    return;
-                }
-
-                // Update last login
-                user.lastLogin = new Date().toISOString();
-                localStorage.setItem('kayaGamingUsers', JSON.stringify(users));
-
-                // Store current user
-                localStorage.setItem('currentUser', JSON.stringify(user));
-                
-                showToast('Login successful!', 'success');
-                
-                // Redirect based on role
-                setTimeout(() => {
-                    switch (user.role) {
-                        case 'admin':
-                            window.location.href = 'admin-panel.html';
-                            break;
-                        case 'agent':
-                            window.location.href = 'agent-panel.html';
-                            break;
-                        case 'player':
-                            window.location.href = 'player-panel.html';
-                            break;
-                        default:
-                            window.location.href = 'player-panel.html';
+        // Add some interactive animations
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animate AI cards on scroll
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '0';
+                        entry.target.style.transform = 'translateY(20px)';
+                        
+                        setTimeout(() => {
+                            entry.target.style.transition = 'all 0.6s ease';
+                            entry.target.style.opacity = '1';
+                            entry.target.style.transform = 'translateY(0)';
+                        }, 100);
                     }
-                }, 1000);
-            } else {
-                showToast('Invalid email or password', 'error');
-            }
-        });
+                });
+            });
 
-        // Check if there are any users, create default admin if none
-        if (users.length === 0) {
-            const defaultAdmin = {
-                id: '1',
-                fullName: 'System Admin',
-                email: 'admin@kayagaming.com',
-                password: 'admin123',
-                role: 'admin',
-                balance: 0,
-                points: 0,
-                accountStatus: 'active',
-                createdAt: new Date().toISOString(),
-                lastLogin: null,
-                referralCode: null,
-                referredByAgent: null
-            };
-            users.push(defaultAdmin);
-            localStorage.setItem('kayaGamingUsers', JSON.stringify(users));
-        }
+            document.querySelectorAll('.ai-card').forEach(card => {
+                observer.observe(card);
+            });
+        });
     </script>
 </body>
 </html>
