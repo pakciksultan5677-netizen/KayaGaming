@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KayaGaming NetPlay - Login</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #0A0A0A 0%, #1A1A1A 100%);
+            color: #FFFFFF;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 400px;
+            padding: 2rem;
+        }
+
+        .login-card {
+            background: #1A1A1A;
+            border: 1px solid #333333;
+            border-radius: 16px;
+            padding: 2.5rem;
+            box-shadow: 0 4px 20px rgba(255, 215, 0, 0.1);
+        }
+
+        .logo-section {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 1rem;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            padding: 2px;
+            display: inline-block;
+        }
+
+        .logo-section h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .tagline {
+            color: #808080;
+            font-size: 0.9rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #B0B0B0;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            background: #2A2A2A;
+            border: 1px solid #333333;
+            border-radius: 8px;
+            color: #FFFFFF;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #FFD700;
+            box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.1);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            border: none;
+            border-radius: 8px;
+            color: #0A0A0A;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(255, 215, 0, 0.2);
+        }
+
+        .demo-accounts {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid #333333;
+        }
+
+        .demo-accounts h3 {
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            color: #B0B0B0;
+        }
+
+        .demo-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .demo-btn {
+            flex: 1;
+            padding: 0.5rem;
+            border: 1px solid #333333;
+            border-radius: 6px;
+            background: #2A2A2A;
+            color: #B0B0B0;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .demo-btn:hover {
+            border-color: #FFD700;
+            color: #FFD700;
+        }
+
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 1rem 1.5rem;
+            background: #1A1A1A;
+            border: 1px solid #333333;
+            border-radius: 8px;
+            color: #FFFFFF;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            z-index: 2000;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .toast.success {
+            border-color: #4CAF50;
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.1), #1A1A1A);
+        }
+
+        .toast.error {
+            border-color: #F44336;
+            background: linear-gradient(135deg, rgba(244, 67, 54, 0.1), #1A1A1A);
+        }
+
+        .register-section {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid #333333;
+        }
+
+        .register-section h3 {
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            color: #B0B0B0;
+        }
+
+        .register-btn {
+            padding: 0.75rem 2rem;
+            background: transparent;
+            border: 2px solid #FFD700;
+            border-radius: 8px;
+            color: #FFD700;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .register-btn:hover {
+            background: #FFD700;
+            color: #0A0A0A;
+        }
+
+        .register-form {
+            background: #1A1A1A;
+            border: 1px solid #333333;
+            border-radius: 16px;
+            padding: 2rem;
+            margin-top: 1rem;
+        }
+
+        .register-form h3 {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: #FFD700;
+        }
+
+        .register-submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            border: none;
+            border-radius: 8px;
+            color: #0A0A0A;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 1rem;
+        }
+
+        .register-submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(255, 215, 0, 0.2);
+        }
+
+        .back-to-login-btn {
+            width: 100%;
+            padding: 0.75rem;
+            background: transparent;
+            border: 1px solid #333333;
+            border-radius: 8px;
+            color: #B0B0B0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .back-to-login-btn:hover {
+            border-color: #FFD700;
+            color: #FFD700;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <div class="logo-section">
+                <div class="logo">
+                    <svg width="76" height="76" viewBox="0 0 76 76" fill="none">
+                        <circle cx="38" cy="38" r="36" fill="#0A0A0A"/>
+                        <text x="38" y="32" font-family="Arial" font-size="14" font-weight="bold" fill="#FFD700" text-anchor="middle">KGA</text>
+                        <text x="38" y="48" font-family="Arial" font-size="16" font-weight="bold" fill="#FFD700" text-anchor="middle">PLAY</text>
+                    </svg>
+                </div>
+                <h1>KayaGaming NetPlay</h1>
+                <p class="tagline">Premium Gaming Experience</p>
+            </div>
+            
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required placeholder="Enter your email">
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required placeholder="Enter your password">
+                </div>
+                
+                <button type="submit" class="login-btn">Login</button>
+            </form>
+            
+            <div class="register-section">
+                <h3>New to KayaGaming?</h3>
+                <button type="button" class="register-btn" onclick="showRegisterForm()">Create Account</button>
+            </div>
+            
+            <div id="registerForm" class="register-form" style="display: none;">
+                <h3>Create Account</h3>
+                <div class="form-group">
+                    <label for="regName">Full Name</label>
+                    <input type="text" id="regName" name="regName" required placeholder="Enter your full name">
+                </div>
+                <div class="form-group">
+                    <label for="regEmail">Email</label>
+                    <input type="email" id="regEmail" name="regEmail" required placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label for="regPassword">Password</label>
+                    <input type="password" id="regPassword" name="regPassword" required placeholder="Create a password">
+                </div>
+                <div class="form-group">
+                    <label for="regRole">Account Type</label>
+                    <select id="regRole" name="regRole" required>
+                        <option value="">Select account type</option>
+                        <option value="player">Player</option>
+                        <option value="agent">Agent</option>
+                    </select>
+                </div>
+                <div class="form-group" id="agentCodeGroup" style="display: none;">
+                    <label for="agentCode">Agent Referral Code (Optional)</label>
+                    <input type="text" id="agentCode" name="agentCode" placeholder="Enter agent referral code">
+                </div>
+                <button type="button" class="register-submit-btn" onclick="registerUser()">Create Account</button>
+                <button type="button" class="back-to-login-btn" onclick="hideRegisterForm()">Back to Login</button>
+            </div>
+        </div>
+    </div>
+    
+    <div id="toast" class="toast"></div>
+
+    <script>
+        // User storage
+        let users = JSON.parse(localStorage.getItem('kayaGamingUsers')) || [];
+        
+        // Show toast notification
+        function showToast(message, type = 'info') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = `toast ${type} show`;
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Show register form
+        function showRegisterForm() {
+            document.getElementById('registerForm').style.display = 'block';
+            document.querySelector('.login-form').style.display = 'none';
+            document.querySelector('.register-section').style.display = 'none';
+        }
+
+        // Hide register form
+        function hideRegisterForm() {
+            document.getElementById('registerForm').style.display = 'none';
+            document.querySelector('.login-form').style.display = 'block';
+            document.querySelector('.register-section').style.display = 'block';
+        }
+
+        // Handle role selection
+        document.getElementById('regRole').addEventListener('change', function() {
+            const agentCodeGroup = document.getElementById('agentCodeGroup');
+            if (this.value === 'player') {
+                agentCodeGroup.style.display = 'block';
+            } else {
+                agentCodeGroup.style.display = 'none';
+            }
+        });
+
+        // Register user
+        async function registerUser() {
+            const name = document.getElementById('regName').value.trim();
+            const email = document.getElementById('regEmail').value.trim();
+            const password = document.getElementById('regPassword').value;
+            const role = document.getElementById('regRole').value;
+            const agentCode = document.getElementById('agentCode').value.trim();
+
+            // Validation
+            if (!name || !email || !password || !role) {
+                showToast('Please fill all required fields', 'error');
+                return;
+            }
+
+            if (password.length < 6) {
+                showToast('Password must be at least 6 characters', 'error');
+                return;
+            }
+
+            // Check if email already exists
+            if (users.find(user => user.email === email)) {
+                showToast('Email already registered', 'error');
+                return;
+            }
+
+            // Check agent code if provided
+            let referredByAgent = null;
+            if (agentCode) {
+                const agent = users.find(user => user.role === 'agent' && user.referralCode === agentCode);
+                if (!agent) {
+                    showToast('Invalid agent referral code', 'error');
+                    return;
+                }
+                referredByAgent = agent.email;
+            }
+
+            // Create new user
+            const newUser = {
+                id: Date.now().toString(),
+                fullName: name,
+                email: email,
+                password: password, // In production, this should be hashed
+                role: role,
+                balance: role === 'player' ? 0 : (role === 'agent' ? 1000 : 0),
+                points: role === 'player' ? 0 : 0,
+                accountStatus: 'active',
+                createdAt: new Date().toISOString(),
+                lastLogin: null,
+                referralCode: role === 'agent' ? generateReferralCode() : null,
+                referredByAgent: referredByAgent
+            };
+
+            // Save user
+            users.push(newUser);
+            localStorage.setItem('kayaGamingUsers', JSON.stringify(users));
+
+            showToast('Account created successfully! Please login.', 'success');
+            hideRegisterForm();
+            
+            // Clear form
+            document.getElementById('regName').value = '';
+            document.getElementById('regEmail').value = '';
+            document.getElementById('regPassword').value = '';
+            document.getElementById('regRole').value = '';
+            document.getElementById('agentCode').value = '';
+        }
+
+        // Generate referral code
+        function generateReferralCode() {
+            return 'KG' + Math.random().toString(36).substr(2, 6).toUpperCase();
+        }
+
+        // Login handler
+        document.getElementById('loginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            
+            // Find user
+            const user = users.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                if (user.accountStatus !== 'active') {
+                    showToast('Your account has been suspended', 'error');
+                    return;
+                }
+
+                // Update last login
+                user.lastLogin = new Date().toISOString();
+                localStorage.setItem('kayaGamingUsers', JSON.stringify(users));
+
+                // Store current user
+                localStorage.setItem('currentUser', JSON.stringify(user));
+                
+                showToast('Login successful!', 'success');
+                
+                // Redirect based on role
+                setTimeout(() => {
+                    switch (user.role) {
+                        case 'admin':
+                            window.location.href = 'admin-panel.html';
+                            break;
+                        case 'agent':
+                            window.location.href = 'agent-panel.html';
+                            break;
+                        case 'player':
+                            window.location.href = 'player-panel.html';
+                            break;
+                        default:
+                            window.location.href = 'player-panel.html';
+                    }
+                }, 1000);
+            } else {
+                showToast('Invalid email or password', 'error');
+            }
+        });
+
+        // Check if there are any users, create default admin if none
+        if (users.length === 0) {
+            const defaultAdmin = {
+                id: '1',
+                fullName: 'System Admin',
+                email: 'admin@kayagaming.com',
+                password: 'admin123',
+                role: 'admin',
+                balance: 0,
+                points: 0,
+                accountStatus: 'active',
+                createdAt: new Date().toISOString(),
+                lastLogin: null,
+                referralCode: null,
+                referredByAgent: null
+            };
+            users.push(defaultAdmin);
+            localStorage.setItem('kayaGamingUsers', JSON.stringify(users));
+        }
+    </script>
+</body>
+</html>

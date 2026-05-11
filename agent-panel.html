@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KayaGaming NetPlay - Agent Panel</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #0A0A0A;
+            color: #FFFFFF;
+            line-height: 1.6;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background: #1A1A1A;
+            border-bottom: 1px solid #333333;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #FFD700;
+        }
+
+        .nav-logo {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            padding: 2px;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .nav-btn {
+            padding: 0.5rem 1rem;
+            background: transparent;
+            border: 1px solid #333333;
+            border-radius: 6px;
+            color: #B0B0B0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .nav-btn:hover {
+            border-color: #FFD700;
+            color: #FFD700;
+        }
+
+        .nav-btn.active {
+            background: #FFD700;
+            color: #0A0A0A;
+            border-color: #FFD700;
+        }
+
+        .nav-btn.logout-btn {
+            border-color: #F44336;
+            color: #F44336;
+        }
+
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        h1 {
+            font-size: 2rem;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn-primary {
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            border: none;
+            border-radius: 8px;
+            color: #0A0A0A;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(255, 215, 0, 0.2);
+        }
+
+        .profile-card {
+            background: #1A1A1A;
+            border: 1px solid #333333;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .profile-info h2 {
+            margin-bottom: 0.5rem;
+        }
+
+        .role-badge {
+            background: #FFD700;
+            color: #0A0A0A;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-stats {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .profile-stats .stat {
+            text-align: center;
+        }
+
+        .profile-stats label {
+            display: block;
+            color: #B0B0B0;
+            font-size: 0.9rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .profile-stats value {
+            display: block;
+            color: #FFD700;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .data-table {
+            background: #1A1A1A;
+            border: 1px solid #333333;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .data-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .data-table th {
+            background: #2A2A2A;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            color: #FFD700;
+            border-bottom: 1px solid #333333;
+        }
+
+        .data-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #333333;
+            color: #B0B0B0;
+        }
+
+        .data-table tr:hover {
+            background: #2A2A2A;
+        }
+
+        .players-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .player-card {
+            background: #1A1A1A;
+            border: 1px solid #333333;
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .player-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(255, 215, 0, 0.1);
+        }
+
+        .player-card h4 {
+            color: #FFD700;
+            margin-bottom: 0.5rem;
+        }
+
+        .player-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .player-stats .stat {
+            text-align: center;
+        }
+
+        .player-stats label {
+            display: block;
+            color: #B0B0B0;
+            font-size: 0.8rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .player-stats value {
+            display: block;
+            color: #FFD700;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 1rem 1.5rem;
+            background: #1A1A1A;
+            border: 1px solid #333333;
+            border-radius: 8px;
+            color: #FFFFFF;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            z-index: 2000;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .toast.success {
+            border-color: #4CAF50;
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.1), #1A1A1A);
+        }
+
+        .status-active {
+            color: #4CAF50;
+        }
+
+        .btn-secondary {
+            padding: 0.5rem 1rem;
+            background: #2A2A2A;
+            border: 1px solid #333333;
+            border-radius: 6px;
+            color: #B0B0B0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.8rem;
+        }
+
+        .btn-secondary:hover {
+            border-color: #FFD700;
+            color: #FFD700;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #1A1A1A;
+            border: 1px solid #333333;
+            border-radius: 16px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+        }
+
+        .modal-content h3 {
+            margin-bottom: 1.5rem;
+            color: #FFD700;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #B0B0B0;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            background: #2A2A2A;
+            border: 1px solid #333333;
+            border-radius: 8px;
+            color: #FFFFFF;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #FFD700;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+            margin-top: 1.5rem;
+        }
+
+        .referral-code {
+            background: #2A2A2A;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            color: #FFD700;
+            font-family: monospace;
+            margin-top: 0.5rem;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <div class="nav-logo">
+                <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                    <circle cx="14" cy="14" r="13" fill="#0A0A0A"/>
+                    <text x="14" y="12" font-family="Arial" font-size="6" font-weight="bold" fill="#FFD700" text-anchor="middle">KGA</text>
+                    <text x="14" y="20" font-family="Arial" font-size="7" font-weight="bold" fill="#FFD700" text-anchor="middle">AGENT</text>
+                </svg>
+            </div>
+            <span>KayaGaming Agent</span>
+        </div>
+        <div class="nav-menu">
+            <button class="nav-btn active" onclick="showSection('profile')">Profile</button>
+            <button class="nav-btn" onclick="showSection('players')">Players</button>
+            <button class="nav-btn" onclick="showSection('wallet')">Wallet</button>
+            <button class="nav-btn" onclick="showSection('reports')">Reports</button>
+            <button class="nav-btn logout-btn" onclick="logout()">Logout</button>
+        </div>
+    </nav>
+
+    <main class="main-container">
+        <!-- Profile Section -->
+        <section id="profile-section">
+            <div class="section-header">
+                <h1>Agent Profile</h1>
+            </div>
+
+            <div class="profile-card">
+                <div class="profile-info">
+                    <h2 id="agentName">Agent User</h2>
+                    <p id="agentEmail">agent@example.com</p>
+                    <p class="role-badge">Agent</p>
+                    <div class="referral-code">
+                        Referral Code: <span id="referralCode">KGXXXXX</span>
+                    </div>
+                </div>
+                <div class="profile-stats">
+                    <div class="stat">
+                        <label>Total Players</label>
+                        <value id="totalPlayers">0</value>
+                    </div>
+                    <div class="stat">
+                        <label>Active Players</label>
+                        <value id="activePlayers">0</value>
+                    </div>
+                    <div class="stat">
+                        <label>Commission</label>
+                        <value id="commission">RM 0.00</value>
+                    </div>
+                </div>
+            </div>
+
+            <div class="data-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Metric</th>
+                            <th>Value</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Current Balance</td>
+                            <td id="currentBalance">RM 0.00</td>
+                        </tr>
+                        <tr>
+                            <td>Total Commission</td>
+                            <td id="totalCommission">RM 0.00</td>
+                        </tr>
+                        <tr>
+                            <td>This Month</td>
+                            <td id="monthlyCommission">RM 0.00</td>
+                        </tr>
+                        <tr>
+                            <td>Member Since</td>
+                            <td id="memberSince">-</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Players Section -->
+        <section id="players-section" style="display: none;">
+            <div class="section-header">
+                <h1>My Players</h1>
+                <div style="display: flex; gap: 1rem;">
+                    <button class="btn-primary" onclick="showModal('autoCreateModal')">Auto Create Players</button>
+                    <button class="btn-secondary" onclick="showModal('createPlayerModal')">Create Single Player</button>
+                </div>
+            </div>
+
+            <div class="players-grid" id="playersGrid">
+                <!-- Players will be loaded here -->
+            </div>
+        </section>
+
+        <!-- Wallet Section -->
+        <section id="wallet-section" style="display: none;">
+            <div class="section-header">
+                <h1>Wallet Operations</h1>
+                <button class="btn-primary" onclick="showModal('transferModal')">Transfer Credit</button>
+            </div>
+
+            <div class="data-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Player</th>
+                            <th>Type</th>
+                            <th>Amount</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="walletTableBody">
+                        <!-- Transactions will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Reports Section -->
+        <section id="reports-section" style="display: none;">
+            <div class="section-header">
+                <h1>Performance Reports</h1>
+            </div>
+
+            <div class="data-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Metric</th>
+                            <th>Value</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Total Deposits</td>
+                            <td id="totalDeposits">RM 0.00</td>
+                        </tr>
+                        <tr>
+                            <td>Total Withdrawals</td>
+                            <td id="totalWithdrawals">RM 0.00</td>
+                        </tr>
+                        <tr>
+                            <td>Total Turnover</td>
+                            <td id="totalTurnover">RM 0.00</td>
+                        </tr>
+                        <tr>
+                            <td>Points Earned by Players</td>
+                            <td id="pointsEarned">0</td>
+                        </tr>
+                        <tr>
+                            <td>Commission This Month</td>
+                            <td id="commissionThisMonth">RM 0.00</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Auto Create Players Modal -->
+    <div id="autoCreateModal" class="modal">
+        <div class="modal-content" style="max-width: 700px;">
+            <h3>Auto Create Multiple Players</h3>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                <div>
+                    <div class="form-group">
+                        <label for="numberOfPlayers">Number of Players</label>
+                        <input type="number" id="numberOfPlayers" min="1" max="50" value="10" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="initialBalanceAuto">Initial Balance Each (RM)</label>
+                        <input type="number" id="initialBalanceAuto" min="0" step="10" value="50" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="passwordPrefix">Password Prefix</label>
+                        <input type="text" id="passwordPrefix" value="player123" placeholder="Password prefix">
+                    </div>
+                    <div class="form-group">
+                        <label for="emailDomain">Email Domain</label>
+                        <select id="emailDomain">
+                            <option value="gmail.com">gmail.com</option>
+                            <option value="yahoo.com">yahoo.com</option>
+                            <option value="hotmail.com">hotmail.com</option>
+                            <option value="kayagaming.com">kayagaming.com</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <div class="form-group">
+                        <label>Generated Player Names</label>
+                        <div id="nameList" style="background: #2A2A2A; border: 1px solid #333333; border-radius: 8px; padding: 1rem; max-height: 200px; overflow-y: auto; font-family: monospace; font-size: 0.8rem;">
+                            <!-- Names will be generated here -->
+                        </div>
+                    </div>
+                    <button type="button" class="btn-secondary" onclick="generatePlayerNames()" style="width: 100%; margin-top: 0.5rem;">Generate New Names</button>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn-secondary" onclick="closeModal('autoCreateModal')">Cancel</button>
+                <button type="button" class="btn-primary" onclick="createMultiplePlayers()">Create All Players</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Player Modal -->
+    <div id="createPlayerModal" class="modal">
+        <div class="modal-content">
+            <h3>Create New Player</h3>
+            <form id="createPlayerForm">
+                <div class="form-group">
+                    <label for="playerName">Player Name</label>
+                    <input type="text" id="playerName" required placeholder="Enter player name">
+                </div>
+                <div class="form-group">
+                    <label for="playerEmail">Email</label>
+                    <input type="email" id="playerEmail" required placeholder="Enter player email">
+                </div>
+                <div class="form-group">
+                    <label for="playerPassword">Password</label>
+                    <input type="password" id="playerPassword" required placeholder="Create password">
+                </div>
+                <div class="form-group">
+                    <label for="initialBalance">Initial Balance (RM)</label>
+                    <input type="number" id="initialBalance" min="0" step="10" value="0" placeholder="Initial balance">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeModal('createPlayerModal')">Cancel</button>
+                    <button type="submit" class="btn-primary">Create Player</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Transfer Modal -->
+    <div id="transferModal" class="modal">
+        <div class="modal-content">
+            <h3>Transfer Credit to Player</h3>
+            <form id="transferForm">
+                <div class="form-group">
+                    <label for="transferPlayer">Select Player</label>
+                    <select id="transferPlayer" required>
+                        <option value="">Select player</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="transferAmount">Amount (RM)</label>
+                    <input type="number" id="transferAmount" min="1" step="0.50" required placeholder="Enter amount">
+                </div>
+                <div class="form-group">
+                    <label for="transferReason">Reason (Optional)</label>
+                    <input type="text" id="transferReason" placeholder="Transfer reason">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeModal('transferModal')">Cancel</button>
+                    <button type="submit" class="btn-primary">Transfer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script>
+        // Check authentication
+        function checkAuth() {
+            const currentUser = localStorage.getItem('currentUser');
+            if (!currentUser) {
+                window.location.href = 'index.html';
+                return;
+            }
+
+            const user = JSON.parse(currentUser);
+            if (user.role !== 'agent') {
+                window.location.href = 'index.html';
+                return;
+            }
+
+            // Update profile with user data
+            updateProfile(user);
+        }
+
+        // Update profile with user data
+        function updateProfile(user) {
+            document.getElementById('agentName').textContent = user.fullName;
+            document.getElementById('agentEmail').textContent = user.email;
+            document.getElementById('referralCode').textContent = user.referralCode || 'N/A';
+            document.getElementById('currentBalance').textContent = `RM ${(user.balance || 0).toFixed(2)}`;
+            document.getElementById('memberSince').textContent = user.createdAt ? new Date(user.createdAt).toLocaleDateString() : 'N/A';
+            
+            loadAgentData(user);
+        }
+
+        // Load agent data
+        function loadAgentData(agent) {
+            const users = JSON.parse(localStorage.getItem('kayaGamingUsers')) || [];
+            const agentPlayers = users.filter(u => u.referredByAgent === agent.email);
+            const activePlayers = agentPlayers.filter(p => p.accountStatus === 'active');
+            
+            // Update stats
+            document.getElementById('totalPlayers').textContent = agentPlayers.length;
+            document.getElementById('activePlayers').textContent = activePlayers.length;
+            
+            // Calculate commission (mock calculation)
+            const totalCommission = agentPlayers.reduce((sum, player) => {
+                const playerTransactions = JSON.parse(localStorage.getItem('kayaGamingTransactions')) || [];
+                const playerDeposits = playerTransactions.filter(tx => tx.userId === player.id && tx.type === 'Deposit');
+                return sum + playerDeposits.reduce((depositSum, tx) => depositSum + parseFloat(tx.amount.replace('RM ', '')), 0) * 0.05; // 5% commission
+            }, 0);
+            
+            document.getElementById('totalCommission').textContent = `RM ${totalCommission.toFixed(2)}`;
+            document.getElementById('commission').textContent = `RM ${totalCommission.toFixed(2)}`;
+            
+            // Mock monthly commission
+            const monthlyCommission = totalCommission * 0.3; // Assume 30% of total is this month
+            document.getElementById('monthlyCommission').textContent = `RM ${monthlyCommission.toFixed(2)}`;
+            
+            // Load players grid
+            loadPlayersGrid(agentPlayers);
+            
+            // Load wallet transactions
+            loadWalletTransactions(agentPlayers);
+            
+            // Load reports
+            loadReports(agentPlayers);
+        }
+
+        // Load players grid
+        function loadPlayersGrid(players) {
+            const grid = document.getElementById('playersGrid');
+            
+            if (players.length === 0) {
+                grid.innerHTML = '<p style="text-align: center; color: #808080;">No players yet. Create your first player!</p>';
+            } else {
+                grid.innerHTML = players.map(player => `
+                    <div class="player-card">
+                        <h4>${player.fullName}</h4>
+                        <p>${player.email}</p>
+                        <div class="player-stats">
+                            <div class="stat">
+                                <label>Balance</label>
+                                <value>RM ${(player.balance || 0).toFixed(2)}</value>
+                            </div>
+                            <div class="stat">
+                                <label>Points</label>
+                                <value>${player.points || 0}</value>
+                            </div>
+                            <div class="stat">
+                                <label>Status</label>
+                                <value class="status-${player.accountStatus || 'active'}">${player.accountStatus || 'active'}</value>
+                            </div>
+                            <div class="stat">
+                                <label>Joined</label>
+                                <value>${player.createdAt ? new Date(player.createdAt).toLocaleDateString() : 'N/A'}</value>
+                            </div>
+                        </div>
+                        <div class="action-buttons">
+                            <button class="btn-secondary" onclick="transferToPlayer('${player.id}')">Transfer Credit</button>
+                            <button class="btn-secondary" onclick="viewPlayerDetails('${player.id}')">View Details</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            
+            // Update transfer player select
+            updateTransferPlayerSelect(players);
+        }
+
+        // Update transfer player select
+        function updateTransferPlayerSelect(players) {
+            const select = document.getElementById('transferPlayer');
+            select.innerHTML = '<option value="">Select player</option>';
+            
+            players.forEach(player => {
+                select.innerHTML += `<option value="${player.id}">${player.fullName} (${player.email})</option>`;
+            });
+        }
+
+        // Load wallet transactions
+        function loadWalletTransactions(players) {
+            const transactions = JSON.parse(localStorage.getItem('kayaGamingTransactions')) || [];
+            const playerIds = players.map(p => p.id);
+            const agentTransactions = transactions.filter(tx => playerIds.includes(tx.userId));
+            
+            const tbody = document.getElementById('walletTableBody');
+            
+            if (agentTransactions.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; color: #808080;">No transactions yet</td></tr>';
+            } else {
+                tbody.innerHTML = agentTransactions.map(tx => {
+                    const player = players.find(p => p.id === tx.userId);
+                    return `
+                        <tr>
+                            <td>${player ? player.fullName : 'Unknown'}</td>
+                            <td>${tx.type}</td>
+                            <td>${tx.amount}</td>
+                            <td>${new Date(tx.timestamp).toLocaleDateString()}</td>
+                            <td><span class="status-${tx.status.toLowerCase()}">${tx.status}</span></td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+        }
+
+        // Load reports
+        function loadReports(players) {
+            const transactions = JSON.parse(localStorage.getItem('kayaGamingTransactions')) || [];
+            const pointTransactions = JSON.parse(localStorage.getItem('kayaGamingPointTransactions')) || [];
+            const playerIds = players.map(p => p.id);
+            
+            const playerTransactions = transactions.filter(tx => playerIds.includes(tx.userId));
+            const playerPointTransactions = pointTransactions.filter(pt => playerIds.includes(pt.userId));
+            
+            const totalDeposits = playerTransactions.filter(tx => tx.type === 'Deposit').reduce((sum, tx) => sum + parseFloat(tx.amount.replace('RM ', '')), 0);
+            const totalWithdrawals = playerTransactions.filter(tx => tx.type === 'Withdrawal').reduce((sum, tx) => sum + parseFloat(tx.amount.replace('RM ', '')), 0);
+            const totalTurnover = playerTransactions.filter(tx => tx.type === 'Game Bet').reduce((sum, tx) => sum + parseFloat(tx.amount.replace('RM ', '')), 0);
+            const pointsEarned = playerPointTransactions.filter(pt => pt.type === 'Earned').reduce((sum, pt) => sum + pt.points, 0);
+            
+            document.getElementById('totalDeposits').textContent = `RM ${totalDeposits.toFixed(2)}`;
+            document.getElementById('totalWithdrawals').textContent = `RM ${totalWithdrawals.toFixed(2)}`;
+            document.getElementById('totalTurnover').textContent = `RM ${totalTurnover.toFixed(2)}`;
+            document.getElementById('pointsEarned').textContent = pointsEarned;
+            document.getElementById('commissionThisMonth').textContent = `RM ${(totalDeposits * 0.05 * 0.3).toFixed(2)}`;
+        }
+
+        // Create player
+        document.getElementById('createPlayerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const agent = JSON.parse(localStorage.getItem('currentUser'));
+            const users = JSON.parse(localStorage.getItem('kayaGamingUsers')) || [];
+            
+            const newPlayer = {
+                id: Date.now().toString(),
+                fullName: document.getElementById('playerName').value,
+                email: document.getElementById('playerEmail').value,
+                password: document.getElementById('playerPassword').value,
+                role: 'player',
+                balance: parseFloat(document.getElementById('initialBalance').value) || 0,
+                points: 0,
+                accountStatus: 'active',
+                createdAt: new Date().toISOString(),
+                lastLogin: null,
+                referralCode: null,
+                referredByAgent: agent.email
+            };
+            
+            // Check if email already exists
+            if (users.find(u => u.email === newPlayer.email)) {
+                showToast('Email already registered!', 'error');
+                return;
+            }
+            
+            users.push(newPlayer);
+            localStorage.setItem('kayaGamingUsers', JSON.stringify(users));
+            
+            showToast('Player created successfully!', 'success');
+            closeModal('createPlayerModal');
+            this.reset();
+            
+            // Reload data
+            loadAgentData(agent);
+        });
+
+        // Transfer credit
+        document.getElementById('transferForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const agent = JSON.parse(localStorage.getItem('currentUser'));
+            const playerId = document.getElementById('transferPlayer').value;
+            const amount = parseFloat(document.getElementById('transferAmount').value);
+            const reason = document.getElementById('transferReason').value;
+            
+            if (!playerId || !amount) {
+                showToast('Please fill all required fields', 'error');
+                return;
+            }
+            
+            if (amount > (agent.balance || 0)) {
+                showToast('Insufficient balance!', 'error');
+                return;
+            }
+            
+            // Update balances
+            const users = JSON.parse(localStorage.getItem('kayaGamingUsers')) || [];
+            const agentIndex = users.findIndex(u => u.id === agent.id);
+            const playerIndex = users.findIndex(u => u.id === playerId);
+            
+            if (agentIndex !== -1 && playerIndex !== -1) {
+                users[agentIndex].balance -= amount;
+                users[playerIndex].balance += amount;
+                
+                localStorage.setItem('kayaGamingUsers', JSON.stringify(users));
+                
+                // Update current agent
+                agent.balance = users[agentIndex].balance;
+                localStorage.setItem('currentUser', JSON.stringify(agent));
+                
+                // Save transaction
+                const transactions = JSON.parse(localStorage.getItem('kayaGamingTransactions')) || [];
+                transactions.push({
+                    id: Date.now().toString(),
+                    userId: playerId,
+                    userName: users[playerIndex].fullName,
+                    type: 'Transfer',
+                    amount: `RM ${amount.toFixed(2)}`,
+                    status: 'Completed',
+                    timestamp: new Date().toISOString()
+                });
+                localStorage.setItem('kayaGamingTransactions', JSON.stringify(transactions));
+                
+                showToast(`Successfully transferred RM ${amount.toFixed(2)} to player!`, 'success');
+                closeModal('transferModal');
+                this.reset();
+                
+                // Reload data
+                loadAgentData(agent);
+            }
+        });
+
+        // Transfer to specific player
+        function transferToPlayer(playerId) {
+            document.getElementById('transferPlayer').value = playerId;
+            showModal('transferModal');
+        }
+
+        // View player details
+        function viewPlayerDetails(playerId) {
+            const users = JSON.parse(localStorage.getItem('kayaGamingUsers')) || [];
+            const player = users.find(u => u.id === playerId);
+            
+            if (player) {
+                alert(`Player Details:\n\nName: ${player.fullName}\nEmail: ${player.email}\nBalance: RM ${(player.balance || 0).toFixed(2)}\nPoints: ${player.points || 0}\nStatus: ${player.accountStatus || 'active'}\nJoined: ${player.createdAt ? new Date(player.createdAt).toLocaleDateString() : 'N/A'}`);
+            }
+        }
+
+        // Modal functions
+        function showModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+            
+            // Auto-generate names when auto-create modal opens
+            if (modalId === 'autoCreateModal') {
+                generatePlayerNames();
+            }
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        // Show toast notification
+        function showToast(message, type = 'info') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = `toast ${type} show`;
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Show section
+        function showSection(sectionName) {
+            // Hide all sections
+            document.querySelectorAll('section').forEach(section => {
+                section.style.display = 'none';
+            });
+
+            // Show selected section
+            const targetSection = document.getElementById(`${sectionName}-section`);
+            if (targetSection) {
+                targetSection.style.display = 'block';
+            }
+
+            // Update nav buttons
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            const activeBtn = document.querySelector(`[onclick="showSection('${sectionName}')"]`);
+            if (activeBtn) {
+                activeBtn.classList.add('active');
+            }
+        }
+
+        // Logout
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('currentUser');
+                window.location.href = 'index.html';
+            }
+        }
+
+        // Close modals when clicking outside
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.remove('active');
+                }
+            });
+        });
+
+        // Auto create player functions
+        let generatedNames = [];
+
+        function generatePlayerNames() {
+            const count = parseInt(document.getElementById('numberOfPlayers').value);
+            generatedNames = [];
+            
+            const firstNames = ['Ahmad', 'Mohamed', 'Abu', 'Siti', 'Aisyah', 'Nur', 'Muhammad', 'Fatimah', 'Khadijah', 'Aisha', 'Hassan', 'Hussein', 'Ali', 'Fatima', 'Zainab', 'Aminah', 'Hamza', 'Bilal', 'Umar', 'Uthman', 'Abdullah', 'Abdur', 'Rahman', 'Abdul', 'Aziz', 'Khalid', 'Saad', 'Talha', 'Zubair', 'Abu Bakr'];
+            const lastNames = ['Ibrahim', 'Hassan', 'Mahmoud', 'Ali', 'Omar', 'Ahmed', 'Mohamed', 'Youssef', 'Abdel', 'Karim', 'Said', 'Rachid', 'Mounir', 'Jamal', 'Samir', 'Hicham', 'Reda', 'Walid', 'Adil', 'Younes', 'Mehdi', 'Anas', 'Imad', 'Oussama', 'Yassine', 'Ayman', 'Brahim', 'Chakib', 'Mokhtar'];
+            
+            for (let i = 0; i < count; i++) {
+                const firstName = firstNames[Math.floor(Math.random() * firstNames.length)];
+                const lastName = lastNames[Math.floor(Math.random() * lastNames.length)];
+                const number = Math.floor(Math.random() * 9000) + 1000;
+                const name = `${firstName} ${lastName} ${number}`;
+                generatedNames.push(name);
+            }
+            
+            displayGeneratedNames();
+        }
+
+        function displayGeneratedNames() {
+            const nameList = document.getElementById('nameList');
+            nameList.innerHTML = generatedNames.map((name, index) => {
+                const email = generateEmail(name);
+                return `${index + 1}. ${name}<br>Email: ${email}<br>Password: ${document.getElementById('passwordPrefix').value}${index + 1}<br><br>`;
+            }).join('');
+        }
+
+        function generateEmail(name) {
+            const domain = document.getElementById('emailDomain').value;
+            const cleanName = name.toLowerCase().replace(/\s+/g, '.');
+            const randomNum = Math.floor(Math.random() * 9000) + 1000;
+            return `${cleanName}.${randomNum}@${domain}`;
+        }
+
+        function createMultiplePlayers() {
+            const agent = JSON.parse(localStorage.getItem('currentUser'));
+            const users = JSON.parse(localStorage.getItem('kayaGamingUsers')) || [];
+            const initialBalance = parseFloat(document.getElementById('initialBalanceAuto').value) || 0;
+            const passwordPrefix = document.getElementById('passwordPrefix').value;
+            const domain = document.getElementById('emailDomain').value;
+            
+            let successCount = 0;
+            let duplicateCount = 0;
+            
+            generatedNames.forEach((name, index) => {
+                const email = generateEmail(name);
+                const password = `${passwordPrefix}${index + 1}`;
+                
+                // Check if email already exists
+                if (users.find(u => u.email === email)) {
+                    duplicateCount++;
+                    return;
+                }
+                
+                const newPlayer = {
+                    id: Date.now().toString() + index,
+                    fullName: name,
+                    email: email,
+                    password: password,
+                    role: 'player',
+                    balance: initialBalance,
+                    points: 0,
+                    accountStatus: 'active',
+                    createdAt: new Date().toISOString(),
+                    lastLogin: null,
+                    referralCode: null,
+                    referredByAgent: agent.email
+                };
+                
+                users.push(newPlayer);
+                successCount++;
+            });
+            
+            localStorage.setItem('kayaGamingUsers', JSON.stringify(users));
+            
+            let message = `Successfully created ${successCount} players!`;
+            if (duplicateCount > 0) {
+                message += ` ${duplicateCount} players skipped due to duplicate emails.`;
+            }
+            
+            showToast(message, 'success');
+            closeModal('autoCreateModal');
+            
+            // Reload data
+            loadAgentData(agent);
+            
+            // Reset form
+            document.getElementById('numberOfPlayers').value = 10;
+            document.getElementById('initialBalanceAuto').value = 50;
+            document.getElementById('passwordPrefix').value = 'player123';
+            document.getElementById('emailDomain').value = 'gmail.com';
+            generatedNames = [];
+        }
+
+        // Initialize
+        checkAuth();
+    </script>
+</body>
+</html>

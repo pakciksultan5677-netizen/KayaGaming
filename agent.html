@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KayaGaming NetPlay - Agent Panel</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #0A0A0A;
+            color: #FFFFFF;
+            line-height: 1.6;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background: #1A1A1A;
+            border-bottom: 1px solid #333333;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #FFD700;
+        }
+
+        .nav-logo {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            padding: 2px;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .nav-btn {
+            padding: 0.5rem 1rem;
+            background: transparent;
+            border: 1px solid #333333;
+            border-radius: 6px;
+            color: #B0B0B0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .nav-btn:hover {
+            border-color: #FFD700;
+            color: #FFD700;
+        }
+
+        .nav-btn.active {
+            background: #FFD700;
+            color: #0A0A0A;
+            border-color: #FFD700;
+        }
+
+        .nav-btn.logout-btn {
+            border-color: #F44336;
+            color: #F44336;
+        }
+
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        h1 {
+            font-size: 2rem;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn-primary {
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            border: none;
+            border-radius: 8px;
+            color: #0A0A0A;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(255, 215, 0, 0.2);
+        }
+
+        .profile-card {
+            background: #1A1A1A;
+            border: 1px solid #333333;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .profile-info h2 {
+            margin-bottom: 0.5rem;
+        }
+
+        .role-badge {
+            background: #FFD700;
+            color: #0A0A0A;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .profile-stats {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .profile-stats .stat {
+            text-align: center;
+        }
+
+        .profile-stats label {
+            display: block;
+            color: #B0B0B0;
+            font-size: 0.9rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .profile-stats value {
+            display: block;
+            color: #FFD700;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .data-table {
+            background: #1A1A1A;
+            border: 1px solid #333333;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .data-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .data-table th {
+            background: #2A2A2A;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            color: #FFD700;
+            border-bottom: 1px solid #333333;
+        }
+
+        .data-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #333333;
+            color: #B0B0B0;
+        }
+
+        .data-table tr:hover {
+            background: #2A2A2A;
+        }
+
+        .players-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .player-card {
+            background: #1A1A1A;
+            border: 1px solid #333333;
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .player-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(255, 215, 0, 0.1);
+        }
+
+        .player-card h4 {
+            color: #FFD700;
+            margin-bottom: 0.5rem;
+        }
+
+        .player-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .player-stats .stat {
+            text-align: center;
+        }
+
+        .player-stats label {
+            display: block;
+            color: #B0B0B0;
+            font-size: 0.8rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .player-stats value {
+            display: block;
+            color: #FFD700;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 1rem 1.5rem;
+            background: #1A1A1A;
+            border: 1px solid #333333;
+            border-radius: 8px;
+            color: #FFFFFF;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            z-index: 2000;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .toast.success {
+            border-color: #4CAF50;
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.1), #1A1A1A);
+        }
+
+        .status-active {
+            color: #4CAF50;
+        }
+
+        .btn-secondary {
+            padding: 0.5rem 1rem;
+            background: #2A2A2A;
+            border: 1px solid #333333;
+            border-radius: 6px;
+            color: #B0B0B0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.8rem;
+        }
+
+        .btn-secondary:hover {
+            border-color: #FFD700;
+            color: #FFD700;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <div class="nav-logo">
+                <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                    <circle cx="14" cy="14" r="13" fill="#0A0A0A"/>
+                    <text x="14" y="12" font-family="Arial" font-size="6" font-weight="bold" fill="#FFD700" text-anchor="middle">KGA</text>
+                    <text x="14" y="20" font-family="Arial" font-size="7" font-weight="bold" fill="#FFD700" text-anchor="middle">PLAY</text>
+                </svg>
+            </div>
+            <span>KayaGaming Agent</span>
+        </div>
+        <div class="nav-menu">
+            <button class="nav-btn active" onclick="showSection('profile')">Profile</button>
+            <button class="nav-btn" onclick="showSection('players')">Players</button>
+            <button class="nav-btn" onclick="showSection('wallet')">Wallet</button>
+            <button class="nav-btn" onclick="showSection('reports')">Reports</button>
+            <button class="nav-btn logout-btn" onclick="logout()">Logout</button>
+        </div>
+    </nav>
+
+    <main class="main-container">
+        <!-- Profile Section -->
+        <section id="profile-section">
+            <div class="section-header">
+                <h1>Agent Profile</h1>
+            </div>
+
+            <div class="profile-card">
+                <div class="profile-info">
+                    <h2>Agent User</h2>
+                    <p>agent@kayagaming.com</p>
+                    <p class="role-badge">Agent</p>
+                </div>
+                <div class="profile-stats">
+                    <div class="stat">
+                        <label>Total Players</label>
+                        <value>2</value>
+                    </div>
+                    <div class="stat">
+                        <label>Active Players</label>
+                        <value>2</value>
+                    </div>
+                    <div class="stat">
+                        <label>Commission</label>
+                        <value>RM 500.00</value>
+                    </div>
+                </div>
+            </div>
+
+            <div class="data-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Metric</th>
+                            <th>Value</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Current Balance</td>
+                            <td>RM 5,000.00</td>
+                        </tr>
+                        <tr>
+                            <td>Total Commission</td>
+                            <td>RM 2,500.00</td>
+                        </tr>
+                        <tr>
+                            <td>This Month</td>
+                            <td>RM 500.00</td>
+                        </tr>
+                        <tr>
+                            <td>Member Since</td>
+                            <td>2024-04-01</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Players Section -->
+        <section id="players-section" style="display: none;">
+            <div class="section-header">
+                <h1>My Players</h1>
+                <button class="btn-primary" onclick="showToast('Create player feature coming soon!', 'info')">Create New Player</button>
+            </div>
+
+            <div class="players-grid">
+                <div class="player-card">
+                    <h4>John Player</h4>
+                    <p>john@example.com</p>
+                    <div class="player-stats">
+                        <div class="stat">
+                            <label>Balance</label>
+                            <value>RM 500.00</value>
+                        </div>
+                        <div class="stat">
+                            <label>Points</label>
+                            <value>250</value>
+                        </div>
+                        <div class="stat">
+                            <label>Status</label>
+                            <value class="status-active">Active</value>
+                        </div>
+                        <div class="stat">
+                            <label>Joined</label>
+                            <value>2024-04-10</value>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 0.5rem;">
+                        <button class="btn-secondary" onclick="showToast('Transfer feature coming soon!', 'info')">Transfer Credit</button>
+                        <button class="btn-secondary" onclick="showToast('Player details coming soon!', 'info')">View Details</button>
+                    </div>
+                </div>
+
+                <div class="player-card">
+                    <h4>Jane Player</h4>
+                    <p>jane@example.com</p>
+                    <div class="player-stats">
+                        <div class="stat">
+                            <label>Balance</label>
+                            <value>RM 750.00</value>
+                        </div>
+                        <div class="stat">
+                            <label>Points</label>
+                            <value>180</value>
+                        </div>
+                        <div class="stat">
+                            <label>Status</label>
+                            <value class="status-active">Active</value>
+                        </div>
+                        <div class="stat">
+                            <label>Joined</label>
+                            <value>2024-04-05</value>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 0.5rem;">
+                        <button class="btn-secondary" onclick="showToast('Transfer feature coming soon!', 'info')">Transfer Credit</button>
+                        <button class="btn-secondary" onclick="showToast('Player details coming soon!', 'info')">View Details</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Wallet Section -->
+        <section id="wallet-section" style="display: none;">
+            <div class="section-header">
+                <h1>Wallet Operations</h1>
+            </div>
+
+            <div class="data-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Player</th>
+                            <th>Type</th>
+                            <th>Amount</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>John Player</td>
+                            <td>Transfer</td>
+                            <td>RM 100.00</td>
+                            <td>2024-04-13</td>
+                            <td><span class="status-active">Completed</span></td>
+                        </tr>
+                        <tr>
+                            <td>Jane Player</td>
+                            <td>Transfer</td>
+                            <td>RM 50.00</td>
+                            <td>2024-04-12</td>
+                            <td><span class="status-active">Completed</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Reports Section -->
+        <section id="reports-section" style="display: none;">
+            <div class="section-header">
+                <h1>Performance Reports</h1>
+            </div>
+
+            <div class="data-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Metric</th>
+                            <th>Value</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Total Deposits</td>
+                            <td>RM 1,250.00</td>
+                        </tr>
+                        <tr>
+                            <td>Total Withdrawals</td>
+                            <td>RM 0.00</td>
+                        </tr>
+                        <tr>
+                            <td>Total Turnover</td>
+                            <td>RM 150.00</td>
+                        </tr>
+                        <tr>
+                            <td>Points Earned</td>
+                            <td>430</td>
+                        </tr>
+                        <tr>
+                            <td>Commission This Month</td>
+                            <td>RM 500.00</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <div id="toast" class="toast"></div>
+
+    <script>
+        // Check authentication
+        function checkAuth() {
+            const currentUser = localStorage.getItem('currentUser');
+            if (!currentUser) {
+                window.location.href = 'index.html';
+                return;
+            }
+
+            const user = JSON.parse(currentUser);
+            if (user.role !== 'agent') {
+                window.location.href = 'index.html';
+                return;
+            }
+        }
+
+        // Show toast notification
+        function showToast(message, type = 'info') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = `toast ${type} show`;
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Show section
+        function showSection(sectionName) {
+            // Hide all sections
+            document.querySelectorAll('section').forEach(section => {
+                section.style.display = 'none';
+            });
+
+            // Show selected section
+            const targetSection = document.getElementById(`${sectionName}-section`);
+            if (targetSection) {
+                targetSection.style.display = 'block';
+            }
+
+            // Update nav buttons
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            const activeBtn = document.querySelector(`[onclick="showSection('${sectionName}')"]`);
+            if (activeBtn) {
+                activeBtn.classList.add('active');
+            }
+        }
+
+        // Logout
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('currentUser');
+                window.location.href = 'index.html';
+            }
+        }
+
+        // Initialize
+        checkAuth();
+    </script>
+</body>
+</html>

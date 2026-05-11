@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KayaGaming NetPlay - Admin Panel</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #0A0A0A;
+            color: #FFFFFF;
+            line-height: 1.6;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background: #1A1A1A;
+            border-bottom: 1px solid #333333;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #FFD700;
+        }
+
+        .nav-logo {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            padding: 2px;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .nav-btn {
+            padding: 0.5rem 1rem;
+            background: transparent;
+            border: 1px solid #333333;
+            border-radius: 6px;
+            color: #B0B0B0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .nav-btn:hover {
+            border-color: #FFD700;
+            color: #FFD700;
+        }
+
+        .nav-btn.active {
+            background: #FFD700;
+            color: #0A0A0A;
+            border-color: #FFD700;
+        }
+
+        .nav-btn.logout-btn {
+            border-color: #F44336;
+            color: #F44336;
+        }
+
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        h1 {
+            font-size: 2rem;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn-primary {
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            border: none;
+            border-radius: 8px;
+            color: #0A0A0A;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(255, 215, 0, 0.2);
+        }
+
+        .data-table {
+            background: #1A1A1A;
+            border: 1px solid #333333;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .data-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .data-table th {
+            background: #2A2A2A;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            color: #FFD700;
+            border-bottom: 1px solid #333333;
+        }
+
+        .data-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #333333;
+            color: #B0B0B0;
+        }
+
+        .data-table tr:hover {
+            background: #2A2A2A;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: #1A1A1A;
+            border: 1px solid #333333;
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(255, 215, 0, 0.1);
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #FFD700;
+        }
+
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 1rem 1.5rem;
+            background: #1A1A1A;
+            border: 1px solid #333333;
+            border-radius: 8px;
+            color: #FFFFFF;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            z-index: 2000;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .toast.success {
+            border-color: #4CAF50;
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.1), #1A1A1A);
+        }
+
+        .role-badge {
+            background: #FFD700;
+            color: #0A0A0A;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .status-active {
+            color: #4CAF50;
+        }
+
+        .status-suspended {
+            color: #F44336;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <div class="nav-logo">
+                <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                    <circle cx="14" cy="14" r="13" fill="#0A0A0A"/>
+                    <text x="14" y="12" font-family="Arial" font-size="6" font-weight="bold" fill="#FFD700" text-anchor="middle">KGA</text>
+                    <text x="14" y="20" font-family="Arial" font-size="7" font-weight="bold" fill="#FFD700" text-anchor="middle">PLAY</text>
+                </svg>
+            </div>
+            <span>KayaGaming Admin</span>
+        </div>
+        <div class="nav-menu">
+            <button class="nav-btn active" onclick="showSection('users')">Users</button>
+            <button class="nav-btn" onclick="showSection('wallet')">Wallet</button>
+            <button class="nav-btn" onclick="showSection('points')">Points</button>
+            <button class="nav-btn" onclick="showSection('reports')">Reports</button>
+            <button class="nav-btn logout-btn" onclick="logout()">Logout</button>
+        </div>
+    </nav>
+
+    <main class="main-container">
+        <!-- User Management Section -->
+        <section id="users-section">
+            <div class="section-header">
+                <h1>User Management</h1>
+                <button class="btn-primary" onclick="showToast('Add user feature coming soon!', 'info')">Add New User</button>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Total Users</h3>
+                    <p class="stat-value">3</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Active Users</h3>
+                    <p class="stat-value">3</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Total Balance</h3>
+                    <p class="stat-value">RM 16,000</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Total Points</h3>
+                    <p class="stat-value">8,000</p>
+                </div>
+            </div>
+
+            <div class="data-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Balance</th>
+                            <th>Points</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Admin User</td>
+                            <td>admin@kayagaming.com</td>
+                            <td><span class="role-badge">Admin</span></td>
+                            <td>RM 10,000.00</td>
+                            <td>5,000</td>
+                            <td><span class="status-active">Active</span></td>
+                        </tr>
+                        <tr>
+                            <td>Agent User</td>
+                            <td>agent@kayagaming.com</td>
+                            <td><span class="role-badge">Agent</span></td>
+                            <td>RM 5,000.00</td>
+                            <td>2,500</td>
+                            <td><span class="status-active">Active</span></td>
+                        </tr>
+                        <tr>
+                            <td>Player User</td>
+                            <td>player@kayagaming.com</td>
+                            <td><span class="role-badge">Player</span></td>
+                            <td>RM 1,000.00</td>
+                            <td>500</td>
+                            <td><span class="status-active">Active</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Wallet Section -->
+        <section id="wallet-section" style="display: none;">
+            <div class="section-header">
+                <h1>Wallet Management</h1>
+            </div>
+
+            <div class="data-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>User</th>
+                            <th>Type</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Player User</td>
+                            <td>Deposit</td>
+                            <td>RM 100.00</td>
+                            <td><span class="status-active">Completed</span></td>
+                            <td>2024-04-13</td>
+                        </tr>
+                        <tr>
+                            <td>Player User</td>
+                            <td>Game Bet</td>
+                            <td>RM -10.00</td>
+                            <td><span class="status-active">Completed</span></td>
+                            <td>2024-04-13</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Points Section -->
+        <section id="points-section" style="display: none;">
+            <div class="section-header">
+                <h1>Point Management</h1>
+            </div>
+
+            <div class="data-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>User</th>
+                            <th>Type</th>
+                            <th>Points</th>
+                            <th>Source</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Player User</td>
+                            <td>Earned</td>
+                            <td>+10</td>
+                            <td>Game</td>
+                            <td>2024-04-13</td>
+                        </tr>
+                        <tr>
+                            <td>Player User</td>
+                            <td>Bonus</td>
+                            <td>+50</td>
+                            <td>Daily Login</td>
+                            <td>2024-04-13</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Reports Section -->
+        <section id="reports-section" style="display: none;">
+            <div class="section-header">
+                <h1>Reports & Analytics</h1>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Daily Deposits</h3>
+                    <p class="stat-value">RM 100.00</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Daily Withdrawals</h3>
+                    <p class="stat-value">RM 0.00</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Game Turnover</h3>
+                    <p class="stat-value">RM 10.00</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Points Issued</h3>
+                    <p class="stat-value">60</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="toast" class="toast"></div>
+
+    <script>
+        // Check authentication
+        function checkAuth() {
+            const currentUser = localStorage.getItem('currentUser');
+            if (!currentUser) {
+                window.location.href = 'index.html';
+                return;
+            }
+
+            const user = JSON.parse(currentUser);
+            if (user.role !== 'admin') {
+                window.location.href = 'index.html';
+                return;
+            }
+        }
+
+        // Load users data
+        function loadUsersData() {
+            const users = JSON.parse(localStorage.getItem('kayaGamingUsers')) || [];
+            const players = users.filter(u => u.role === 'player');
+            const agents = users.filter(u => u.role === 'agent');
+            const admins = users.filter(u => u.role === 'admin');
+            const activeUsers = users.filter(u => u.accountStatus === 'active');
+
+            // Update stats
+            document.querySelector('.stat-card:nth-child(1) .stat-value').textContent = users.length;
+            document.querySelector('.stat-card:nth-child(2) .stat-value').textContent = activeUsers.length;
+            
+            const totalBalance = users.reduce((sum, u) => sum + (u.balance || 0), 0);
+            document.querySelector('.stat-card:nth-child(3) .stat-value').textContent = `RM ${totalBalance.toFixed(2)}`;
+            
+            const totalPoints = users.reduce((sum, u) => sum + (u.points || 0), 0);
+            document.querySelector('.stat-card:nth-child(4) .stat-value').textContent = totalPoints.toLocaleString();
+
+            // Update users table
+            const tbody = document.querySelector('.data-table tbody');
+            tbody.innerHTML = users.map(user => `
+                <tr>
+                    <td>${user.fullName}</td>
+                    <td>${user.email}</td>
+                    <td><span class="role-badge">${user.role}</span></td>
+                    <td>RM ${(user.balance || 0).toFixed(2)}</td>
+                    <td>${user.points || 0}</td>
+                    <td><span class="status-${user.accountStatus || 'active'}">${user.accountStatus || 'active'}</span></td>
+                </tr>
+            `).join('');
+
+            // Update wallet transactions (mock data for now)
+            loadWalletTransactions();
+        }
+
+        // Load wallet transactions
+        function loadWalletTransactions() {
+            const transactions = JSON.parse(localStorage.getItem('kayaGamingTransactions')) || [];
+            const walletSection = document.getElementById('wallet-section');
+            const walletTable = walletSection.querySelector('.data-table tbody');
+            
+            if (transactions.length === 0) {
+                walletTable.innerHTML = '<tr><td colspan="5" style="text-align: center; color: #808080;">No transactions yet</td></tr>';
+            } else {
+                walletTable.innerHTML = transactions.map(tx => `
+                    <tr>
+                        <td>${tx.userName}</td>
+                        <td>${tx.type}</td>
+                        <td>${tx.amount}</td>
+                        <td><span class="status-${tx.status}">${tx.status}</span></td>
+                        <td>${new Date(tx.timestamp).toLocaleDateString()}</td>
+                    </tr>
+                `).join('');
+            }
+        }
+
+        // Load point transactions
+        function loadPointTransactions() {
+            const pointTransactions = JSON.parse(localStorage.getItem('kayaGamingPointTransactions')) || [];
+            const pointsSection = document.getElementById('points-section');
+            const pointsTable = pointsSection.querySelector('.data-table tbody');
+            
+            if (pointTransactions.length === 0) {
+                pointsTable.innerHTML = '<tr><td colspan="5" style="text-align: center; color: #808080;">No point transactions yet</td></tr>';
+            } else {
+                pointsTable.innerHTML = pointTransactions.map(tx => `
+                    <tr>
+                        <td>${tx.userName}</td>
+                        <td>${tx.type}</td>
+                        <td>${tx.points}</td>
+                        <td>${tx.source}</td>
+                        <td>${new Date(tx.timestamp).toLocaleDateString()}</td>
+                    </tr>
+                `).join('');
+            }
+        }
+
+        // Load reports
+        function loadReports() {
+            const transactions = JSON.parse(localStorage.getItem('kayaGamingTransactions')) || [];
+            const pointTransactions = JSON.parse(localStorage.getItem('kayaGamingPointTransactions')) || [];
+            
+            const today = new Date().toDateString();
+            const todayTransactions = transactions.filter(tx => new Date(tx.timestamp).toDateString() === today);
+            const todayPointTransactions = pointTransactions.filter(tx => new Date(tx.timestamp).toDateString() === today);
+            
+            const dailyDeposits = todayTransactions.filter(tx => tx.type === 'Deposit').reduce((sum, tx) => sum + parseFloat(tx.amount.replace('RM ', '')), 0);
+            const dailyWithdrawals = todayTransactions.filter(tx => tx.type === 'Withdrawal').reduce((sum, tx) => sum + parseFloat(tx.amount.replace('RM ', '')), 0);
+            const dailyTurnover = todayTransactions.filter(tx => tx.type === 'Game Bet').reduce((sum, tx) => sum + parseFloat(tx.amount.replace('RM ', '')), 0);
+            const dailyPointsIssued = todayPointTransactions.filter(tx => tx.type === 'Earned').reduce((sum, tx) => sum + tx.points, 0);
+            
+            // Update report stats
+            document.querySelector('#reports-section .stat-card:nth-child(1) .stat-value').textContent = `RM ${dailyDeposits.toFixed(2)}`;
+            document.querySelector('#reports-section .stat-card:nth-child(2) .stat-value').textContent = `RM ${dailyWithdrawals.toFixed(2)}`;
+            document.querySelector('#reports-section .stat-card:nth-child(3) .stat-value').textContent = `RM ${dailyTurnover.toFixed(2)}`;
+            document.querySelector('#reports-section .stat-card:nth-child(4) .stat-value').textContent = dailyPointsIssued;
+        }
+
+        // Show toast notification
+        function showToast(message, type = 'info') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = `toast ${type} show`;
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Show section
+        function showSection(sectionName) {
+            // Hide all sections
+            document.querySelectorAll('section').forEach(section => {
+                section.style.display = 'none';
+            });
+
+            // Show selected section
+            const targetSection = document.getElementById(`${sectionName}-section`);
+            if (targetSection) {
+                targetSection.style.display = 'block';
+            }
+
+            // Update nav buttons
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            const activeBtn = document.querySelector(`[onclick="showSection('${sectionName}')"]`);
+            if (activeBtn) {
+                activeBtn.classList.add('active');
+            }
+
+            // Load data for the section
+            switch (sectionName) {
+                case 'users':
+                    loadUsersData();
+                    break;
+                case 'wallet':
+                    loadWalletTransactions();
+                    break;
+                case 'points':
+                    loadPointTransactions();
+                    break;
+                case 'reports':
+                    loadReports();
+                    break;
+            }
+        }
+
+        // Logout
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('currentUser');
+                window.location.href = 'index.html';
+            }
+        }
+
+        // Initialize
+        checkAuth();
+        loadUsersData();
+    </script>
+</body>
+</html>

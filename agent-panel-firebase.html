@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KayaGaming NetPlay - Agent Panel (Firebase)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #7e8ba3 100%);
+            color: #2c3e50;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(52, 152, 219, 0.2);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #3498db;
+        }
+
+        .nav-logo {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #3498db, #2ecc71);
+            padding: 2px;
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            padding: 0.5rem 1rem;
+            background: transparent;
+            border: 1px solid rgba(52, 152, 219, 0.3);
+            border-radius: 8px;
+            color: #34495e;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .nav-btn:hover {
+            background: rgba(52, 152, 219, 0.1);
+            border-color: #3498db;
+            color: #3498db;
+            transform: translateY(-1px);
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(135deg, #3498db, #2ecc71);
+            color: white;
+            border-color: #3498db;
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+        }
+
+        .nav-btn.logout-btn {
+            border-color: #e74c3c;
+            color: #e74c3c;
+        }
+
+        .nav-btn.logout-btn:hover {
+            background: rgba(231, 76, 60, 0.1);
+            border-color: #e74c3c;
+            color: #e74c3c;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: #34495e;
+            font-weight: 500;
+        }
+
+        .role-badge {
+            background: linear-gradient(135deg, #3498db, #2ecc71);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            box-shadow: 0 2px 10px rgba(52, 152, 219, 0.3);
+        }
+
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        h1 {
+            font-size: 2rem;
+            background: linear-gradient(135deg, #3498db, #2ecc71);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+        }
+
+        .btn-primary {
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, #3498db, #2ecc71);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(52, 152, 219, 0.4);
+        }
+
+        .btn-secondary {
+            padding: 0.5rem 1rem;
+            background: #2A2A2A;
+            border: 1px solid #333333;
+            border-radius: 6px;
+            color: #B0B0B0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.8rem;
+        }
+
+        .btn-secondary:hover {
+            border-color: #FFD700;
+            color: #FFD700;
+        }
+
+        .profile-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(52, 152, 219, 0.2);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .profile-info h2 {
+            margin-bottom: 0.5rem;
+            color: #3498db;
+            font-weight: 600;
+        }
+
+        .profile-stats {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .profile-stats .stat {
+            text-align: center;
+        }
+
+        .profile-stats label {
+            display: block;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .profile-stats value {
+            display: block;
+            color: #3498db;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .referral-code {
+            background: rgba(52, 152, 219, 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            color: #3498db;
+            font-family: monospace;
+            margin-top: 0.5rem;
+            display: inline-block;
+            border: 1px solid rgba(52, 152, 219, 0.2);
+        }
+
+        .data-table {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(52, 152, 219, 0.2);
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .data-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .data-table th {
+            background: rgba(52, 152, 219, 0.1);
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            color: #3498db;
+            border-bottom: 1px solid rgba(52, 152, 219, 0.2);
+        }
+
+        .data-table td {
+            padding: 1rem;
+            border-bottom: 1px solid rgba(52, 152, 219, 0.1);
+            color: #34495e;
+        }
+
+        .data-table tr:hover {
+            background: rgba(52, 152, 219, 0.05);
+        }
+
+        .players-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .player-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(52, 152, 219, 0.2);
+            border-radius: 16px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .player-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(52, 152, 219, 0.2);
+        }
+
+        .player-card h4 {
+            color: #3498db;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .player-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .player-stats .stat {
+            text-align: center;
+        }
+
+        .player-stats label {
+            display: block;
+            color: #7f8c8d;
+            font-size: 0.8rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .player-stats value {
+            display: block;
+            color: #3498db;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(52, 152, 219, 0.2);
+            border-radius: 20px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-content h3 {
+            margin-bottom: 1.5rem;
+            color: #3498db;
+            font-weight: 600;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #34495e;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(52, 152, 219, 0.3);
+            border-radius: 10px;
+            color: #34495e;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+            margin-top: 1.5rem;
+        }
+
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 1rem 1.5rem;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(52, 152, 219, 0.2);
+            border-radius: 8px;
+            color: #34495e;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            z-index: 2000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .toast.success {
+            border-color: #27ae60;
+            background: linear-gradient(135deg, rgba(39, 174, 96, 0.1), rgba(255, 255, 255, 0.95));
+        }
+
+        .toast.error {
+            border-color: #e74c3c;
+            background: linear-gradient(135deg, rgba(231, 76, 60, 0.1), rgba(255, 255, 255, 0.95));
+        }
+
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <div class="nav-logo">
+                <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                    <circle cx="14" cy="14" r="13" fill="#0A0A0A"/>
+                    <text x="14" y="12" font-family="Arial" font-size="6" font-weight="bold" fill="#3498db" text-anchor="middle">KGA</text>
+                    <text x="14" y="20" font-family="Arial" font-size="7" font-weight="bold" fill="#3498db" text-anchor="middle">AGENT</text>
+                </svg>
+            </div>
+            <span>KayaGaming Agent (Firebase)</span>
+        </div>
+        <div class="nav-menu">
+            <button class="nav-btn active" onclick="showSection('agentProfile')">Profile</button>
+            <button class="nav-btn" onclick="showSection('players')">Players</button>
+            <button class="nav-btn" onclick="showSection('wallet')">Wallet</button>
+            <button class="nav-btn" onclick="showSection('reports')">Reports</button>
+            <div class="user-info">
+                <span id="userEmail">agent@example.com</span>
+                <span id="userRole" class="role-badge">AGENT</span>
+                <button class="nav-btn logout-btn" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-container">
+        <!-- Agent Profile Section -->
+        <section id="agentProfile">
+            <div class="section-header">
+                <h1>Agent Profile</h1>
+            </div>
+
+            <div class="profile-card">
+                <div class="profile-info">
+                    <h2 id="agentName">Agent User</h2>
+                    <p id="agentEmail">agent@example.com</p>
+                    <p class="role-badge">Agent</p>
+                    <div class="referral-code">
+                        Referral Code: <span id="referralCode">KGXXXXX</span>
+                    </div>
+                </div>
+                <div class="profile-stats">
+                    <div class="stat">
+                        <label>Total Players</label>
+                        <value id="totalPlayers">0</value>
+                    </div>
+                    <div class="stat">
+                        <label>Active Players</label>
+                        <value id="activePlayers">0</value>
+                    </div>
+                    <div class="stat">
+                        <label>Commission</label>
+                        <value id="commission">RM 0.00</value>
+                    </div>
+                </div>
+            </div>
+
+            <div class="data-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Metric</th>
+                            <th>Value</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Current Balance</td>
+                            <td id="currentBalance">RM 0.00</td>
+                        </tr>
+                        <tr>
+                            <td>Total Commission</td>
+                            <td id="totalCommission">RM 0.00</td>
+                        </tr>
+                        <tr>
+                            <td>This Month</td>
+                            <td id="monthlyCommission">RM 0.00</td>
+                        </tr>
+                        <tr>
+                            <td>Member Since</td>
+                            <td id="memberSince">-</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Players Section -->
+        <section id="players" class="hidden">
+            <div class="section-header">
+                <h1>My Players</h1>
+                <div style="display: flex; gap: 1rem;">
+                    <button class="btn-primary" onclick="showModal('autoCreateModal')">Auto Create Players</button>
+                    <button class="btn-secondary" onclick="showModal('createPlayerModal')">Create Single Player</button>
+                </div>
+            </div>
+
+            <div class="players-grid" id="playersGrid">
+                <!-- Players will be loaded here -->
+            </div>
+        </section>
+
+        <!-- Wallet Section -->
+        <section id="wallet" class="hidden">
+            <div class="section-header">
+                <h1>Wallet Operations</h1>
+                <button class="btn-primary" onclick="showModal('transferModal')">Transfer Credit</button>
+            </div>
+
+            <div class="data-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Player</th>
+                            <th>Type</th>
+                            <th>Amount</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="walletTableBody">
+                        <!-- Transactions will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Reports Section -->
+        <section id="reports" class="hidden">
+            <div class="section-header">
+                <h1>Performance Reports</h1>
+            </div>
+
+            <div class="data-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Total Deposits</th>
+                            <th>Total Withdrawals</th>
+                            <th>Total Turnover</th>
+                            <th>Points Earned by Players</th>
+                            <th>Commission This Month</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td id="totalDeposits">RM 0.00</td>
+                            <td id="totalWithdrawals">RM 0.00</td>
+                            <td id="totalTurnover">RM 0.00</td>
+                            <td id="pointsEarned">0</td>
+                            <td id="commissionThisMonth">RM 0.00</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Auto Create Players Modal -->
+    <div id="autoCreateModal" class="modal">
+        <div class="modal-content" style="max-width: 700px;">
+            <h3>Auto Create Multiple Players</h3>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                <div>
+                    <div class="form-group">
+                        <label for="numberOfPlayers">Number of Players</label>
+                        <input type="number" id="numberOfPlayers" min="1" max="50" value="10" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="initialBalanceAuto">Initial Balance Each (RM)</label>
+                        <input type="number" id="initialBalanceAuto" min="0" step="10" value="50" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="passwordPrefix">Password Prefix</label>
+                        <input type="text" id="passwordPrefix" value="player123" placeholder="Password prefix">
+                    </div>
+                    <div class="form-group">
+                        <label for="emailDomain">Email Domain</label>
+                        <select id="emailDomain">
+                            <option value="gmail.com">gmail.com</option>
+                            <option value="yahoo.com">yahoo.com</option>
+                            <option value="hotmail.com">hotmail.com</option>
+                            <option value="kayagaming.com">kayagaming.com</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <div class="form-group">
+                        <label>Generated Player Names</label>
+                        <div id="nameList" style="background: rgba(52, 152, 219, 0.05); border: 1px solid rgba(52, 152, 219, 0.2); border-radius: 8px; padding: 1rem; max-height: 200px; overflow-y: auto; font-family: monospace; font-size: 0.8rem;">
+                            <!-- Names will be generated here -->
+                        </div>
+                    </div>
+                    <button type="button" class="btn-secondary" onclick="generatePlayerNames()" style="width: 100%; margin-top: 0.5rem;">Generate New Names</button>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn-secondary" onclick="closeModal('autoCreateModal')">Cancel</button>
+                <button type="button" class="btn-primary" onclick="createMultiplePlayers()">Create All Players</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Player Modal -->
+    <div id="createPlayerModal" class="modal">
+        <div class="modal-content">
+            <h3>Create New Player</h3>
+            <form id="createPlayerForm">
+                <div class="form-group">
+                    <label for="playerName">Player Name</label>
+                    <input type="text" id="playerName" required placeholder="Enter player name">
+                </div>
+                <div class="form-group">
+                    <label for="playerEmail">Email</label>
+                    <input type="email" id="playerEmail" required placeholder="Enter player email">
+                </div>
+                <div class="form-group">
+                    <label for="playerPassword">Password</label>
+                    <input type="password" id="playerPassword" required placeholder="Create password">
+                </div>
+                <div class="form-group">
+                    <label for="initialBalance">Initial Balance (RM)</label>
+                    <input type="number" id="initialBalance" min="0" step="10" value="0" placeholder="Initial balance">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeModal('createPlayerModal')">Cancel</button>
+                    <button type="submit" class="btn-primary">Create Player</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Transfer Modal -->
+    <div id="transferModal" class="modal">
+        <div class="modal-content">
+            <h3>Transfer Credit to Player</h3>
+            <form id="transferForm">
+                <div class="form-group">
+                    <label for="transferPlayer">Select Player</label>
+                    <select id="transferPlayer" required>
+                        <option value="">Select player</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="transferAmount">Amount (RM)</label>
+                    <input type="number" id="transferAmount" min="1" step="0.50" required placeholder="Enter amount">
+                </div>
+                <div class="form-group">
+                    <label for="transferReason">Reason (Optional)</label>
+                    <input type="text" id="transferReason" placeholder="Transfer reason">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeModal('transferModal')">Cancel</button>
+                    <button type="submit" class="btn-primary">Transfer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js"></script>
+    
+    <script>
+        // Firebase Configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyBxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            authDomain: "kayagaming-netplay.firebaseapp.com",
+            projectId: "kayagaming-netplay",
+            storageBucket: "kayagaming-netplay.appspot.com",
+            messagingSenderId: "123456789",
+            appId: "1:123456789:web:abcdef123456"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        // Current user state
+        let currentUser = null;
+
+        // Check authentication
+        function checkAuth() {
+            auth.onAuthStateChanged((user) => {
+                if (!user) {
+                    window.location.href = 'index.html';
+                    return;
+                }
+
+                // Check if user is agent
+                if (user.email !== 'agent@kayagaming.com') {
+                    showToast('Access denied. Agent access required.', 'error');
+                    auth.signOut();
+                    return;
+                }
+
+                currentUser = user;
+                updateProfile(user);
+            });
+        }
+
+        // Update profile with user data
+        async function updateProfile(user) {
+            document.getElementById('agentName').textContent = user.displayName || 'Agent User';
+            document.getElementById('agentEmail').textContent = user.email;
+            document.getElementById('userEmail').textContent = user.email;
+            
+            // Get agent data from Firestore
+            try {
+                const agentDoc = await getDoc(doc(db, 'agents', user.uid));
+                const agentData = agentDoc.exists() ? agentDoc.data() : {
+                    referralCode: generateReferralCode(),
+                    totalPlayers: 0,
+                    activePlayers: 0,
+                    totalCommission: 0,
+                    balance: 1000,
+                    createdAt: new Date().toISOString()
+                };
+
+                document.getElementById('referralCode').textContent = agentData.referralCode || 'N/A';
+                document.getElementById('currentBalance').textContent = `RM ${(agentData.balance || 0).toFixed(2)}`;
+                document.getElementById('memberSince').textContent = agentData.createdAt ? new Date(agentData.createdAt).toLocaleDateString() : 'N/A';
+                
+                loadAgentData(agentData);
+            } catch (error) {
+                console.error('Error loading agent data:', error);
+                showToast('Error loading agent data', 'error');
+            }
+        }
+
+        // Load agent data
+        async function loadAgentData(agent) {
+            try {
+                // Get players from Firestore
+                const playersQuery = query(collection(db, 'users'), where('referredByAgent', '==', agent.referralCode));
+                const playersSnapshot = await getDocs(playersQuery);
+                const players = playersSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                
+                const activePlayers = players.filter(p => p.accountStatus === 'active');
+                
+                // Update stats
+                document.getElementById('totalPlayers').textContent = players.length;
+                document.getElementById('activePlayers').textContent = activePlayers.length;
+                document.getElementById('totalPlayers').textContent = players.length;
+                document.getElementById('activePlayers').textContent = activePlayers.length;
+                document.getElementById('totalCommission').textContent = `RM ${(agent.totalCommission || 0).toFixed(2)}`;
+                document.getElementById('commission').textContent = `RM ${(agent.totalCommission || 0).toFixed(2)}`;
+                
+                // Mock monthly commission
+                const monthlyCommission = (agent.totalCommission || 0) * 0.3;
+                document.getElementById('monthlyCommission').textContent = `RM ${monthlyCommission.toFixed(2)}`;
+                
+                // Load players grid
+                loadPlayersGrid(players);
+                
+                // Load wallet transactions
+                await loadWalletTransactions(players);
+                
+                // Load reports
+                await loadReports(players);
+                
+            } catch (error) {
+                console.error('Error loading agent data:', error);
+                showToast('Error loading agent data', 'error');
+            }
+        }
+
+        // Load players grid
+        function loadPlayersGrid(players) {
+            const grid = document.getElementById('playersGrid');
+            grid.innerHTML = players.map(player => `
+                <div class="player-card">
+                    <h4>${player.fullName}</h4>
+                    <p>${player.email}</p>
+                    <div class="player-stats">
+                        <div class="stat">
+                            <label>Balance</label>
+                            <value>RM ${(player.balance || 0).toFixed(2)}</value>
+                        </div>
+                        <div class="stat">
+                            <label>Points</label>
+                            <value>${player.points || 0}</value>
+                        </div>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="btn-secondary" onclick="viewPlayerDetails('${player.id}')">View Details</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Load wallet transactions
+        async function loadWalletTransactions(players) {
+            try {
+                const playerIds = players.map(p => p.id);
+                const transactionsQuery = query(collection(db, 'transactions'), where('userId', 'in', playerIds));
+                const transactionsSnapshot = await getDocs(transactionsQuery);
+                const transactions = transactionsSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                
+                const tbody = document.getElementById('walletTableBody');
+                
+                if (transactions.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; color: #7f8c8d;">No transactions yet</td></tr>';
+                } else {
+                    tbody.innerHTML = transactions.map(tx => {
+                        const player = players.find(p => p.id === tx.userId);
+                        return `
+                            <tr>
+                                <td>${player ? player.fullName : 'Unknown'}</td>
+                                <td>${tx.type}</td>
+                                <td>${tx.amount}</td>
+                                <td>${new Date(tx.timestamp).toLocaleDateString()}</td>
+                                <td><span class="status-${tx.status.toLowerCase()}">${tx.status}</span></td>
+                            </tr>
+                        `;
+                    }).join('');
+                }
+            } catch (error) {
+                console.error('Error loading wallet transactions:', error);
+                showToast('Error loading transactions', 'error');
+            }
+        }
+
+        // Load reports
+        async function loadReports(players) {
+            try {
+                const playerIds = players.map(p => p.id);
+                const transactionsQuery = query(collection(db, 'transactions'), where('userId', 'in', playerIds));
+                const pointTransactionsQuery = query(collection(db, 'pointTransactions'), where('userId', 'in', playerIds));
+                
+                const [transactionsSnapshot, pointTransactionsSnapshot] = await Promise.all([
+                    getDocs(transactionsQuery),
+                    getDocs(pointTransactionsQuery)
+                ]);
+                
+                const transactions = transactionsSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                const pointTransactions = pointTransactionsSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                
+                const totalDeposits = transactions.filter(tx => tx.type === 'Deposit').reduce((sum, tx) => sum + parseFloat(tx.amount.replace('RM ', '')), 0);
+                const totalWithdrawals = transactions.filter(tx => tx.type === 'Withdrawal').reduce((sum, tx) => sum + parseFloat(tx.amount.replace('RM ', '')), 0);
+                const totalTurnover = transactions.filter(tx => tx.type === 'Game Bet').reduce((sum, tx) => sum + parseFloat(tx.amount.replace('RM ', '')), 0);
+                const pointsEarned = pointTransactions.filter(pt => pt.type === 'Earned').reduce((sum, pt) => sum + pt.points, 0);
+                
+                document.getElementById('totalDeposits').textContent = `RM ${totalDeposits.toFixed(2)}`;
+                document.getElementById('totalWithdrawals').textContent = `RM ${totalWithdrawals.toFixed(2)}`;
+                document.getElementById('totalTurnover').textContent = `RM ${totalTurnover.toFixed(2)}`;
+                document.getElementById('pointsEarned').textContent = pointsEarned;
+                
+                // Mock monthly commission
+                const commissionThisMonth = totalDeposits * 0.05 * 0.3;
+                document.getElementById('commissionThisMonth').textContent = `RM ${commissionThisMonth.toFixed(2)}`;
+                
+            } catch (error) {
+                console.error('Error loading reports:', error);
+                showToast('Error loading reports', 'error');
+            }
+        }
+
+        // Auto create player functions
+        let generatedNames = [];
+
+        function generatePlayerNames() {
+            const count = parseInt(document.getElementById('numberOfPlayers').value);
+            generatedNames = [];
+            
+            const firstNames = ['Ahmad', 'Mohamed', 'Abu', 'Siti', 'Aisyah', 'Nur', 'Muhammad', 'Fatimah', 'Khadijah', 'Aisha', 'Hassan', 'Hussein', 'Ali', 'Fatima', 'Zainab', 'Aminah', 'Hamza', 'Bilal', 'Umar', 'Uthman', 'Abdullah', 'Abdur', 'Rahman', 'Abdul', 'Aziz', 'Khalid', 'Saad', 'Talha', 'Zubair', 'Abu Bakr'];
+            const lastNames = ['Ibrahim', 'Hassan', 'Mahmoud', 'Ali', 'Omar', 'Ahmed', 'Mohamed', 'Youssef', 'Abdel', 'Karim', 'Said', 'Rachid', 'Mounir', 'Jamal', 'Samir', 'Hicham', 'Reda', 'Walid', 'Adil', 'Younes', 'Mehdi', 'Anas', 'Imad', 'Oussama', 'Yassine', 'Ayman', 'Brahim', 'Chakib', 'Mokhtar'];
+            
+            for (let i = 0; i < count; i++) {
+                const firstName = firstNames[Math.floor(Math.random() * firstNames.length)];
+                const lastName = lastNames[Math.floor(Math.random() * lastNames.length)];
+                const number = Math.floor(Math.random() * 9000) + 1000;
+                const name = `${firstName} ${lastName} ${number}`;
+                generatedNames.push(name);
+            }
+            
+            displayGeneratedNames();
+        }
+
+        function displayGeneratedNames() {
+            const nameList = document.getElementById('nameList');
+            nameList.innerHTML = generatedNames.map((name, index) => {
+                const email = generateEmail(name);
+                return `${index + 1}. ${name}<br>Email: ${email}<br>Password: ${document.getElementById('passwordPrefix').value}${index + 1}<br><br>`;
+            }).join('');
+        }
+
+        function generateEmail(name) {
+            const domain = document.getElementById('emailDomain').value;
+            const cleanName = name.toLowerCase().replace(/\s+/g, '.');
+            const randomNum = Math.floor(Math.random() * 9000) + 1000;
+            return `${cleanName}.${randomNum}@${domain}`;
+        }
+
+        async function createMultiplePlayers() {
+            try {
+                const playersQuery = query(collection(db, 'users'), where('referredByAgent', '==', currentUser.email));
+                const playersSnapshot = await getDocs(playersQuery);
+                const existingPlayers = playersSnapshot.docs.map(doc => doc.data().email);
+                
+                const initialBalance = parseFloat(document.getElementById('initialBalanceAuto').value) || 0;
+                const passwordPrefix = document.getElementById('passwordPrefix').value;
+                const domain = document.getElementById('emailDomain').value;
+                
+                let successCount = 0;
+                let duplicateCount = 0;
+                
+                for (const [index, name] of generatedNames.entries()) {
+                    const email = generateEmail(name);
+                    const password = `${passwordPrefix}${index + 1}`;
+                    
+                    // Check if email already exists
+                    if (existingPlayers.includes(email)) {
+                        duplicateCount++;
+                        continue;
+                    }
+                    
+                    const newPlayer = {
+                        fullName: name,
+                        email: email,
+                        password: password,
+                        role: 'player',
+                        balance: initialBalance,
+                        points: 0,
+                        accountStatus: 'active',
+                        createdAt: new Date().toISOString(),
+                        lastLogin: null,
+                        referralCode: null,
+                        referredByAgent: currentUser.email
+                    };
+                    
+                    await addDoc(collection(db, 'users'), newPlayer);
+                    successCount++;
+                }
+                
+                let message = `Successfully created ${successCount} players!`;
+                if (duplicateCount > 0) {
+                    message += ` ${duplicateCount} players skipped due to duplicate emails.`;
+                }
+                
+                showToast(message, 'success');
+                closeModal('autoCreateModal');
+                
+                // Reload data
+                await loadAgentData(currentUser);
+                
+                // Reset form
+                document.getElementById('numberOfPlayers').value = 10;
+                document.getElementById('initialBalanceAuto').value = 50;
+                document.getElementById('passwordPrefix').value = 'player123';
+                document.getElementById('emailDomain').value = 'gmail.com';
+                generatedNames = [];
+                
+            } catch (error) {
+                console.error('Error creating players:', error);
+                showToast('Error creating players', 'error');
+            }
+        }
+
+        // Create single player
+        document.getElementById('createPlayerForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            try {
+                const playersQuery = query(collection(db, 'users'), where('email', '==', document.getElementById('playerEmail').value);
+                const playersSnapshot = await getDocs(playersQuery);
+                
+                if (!playersSnapshot.empty) {
+                    showToast('Email already registered!', 'error');
+                    return;
+                }
+                
+                const newPlayer = {
+                    fullName: document.getElementById('playerName').value,
+                    email: document.getElementById('playerEmail').value,
+                    password: document.getElementById('playerPassword').value,
+                    role: 'player',
+                    balance: parseFloat(document.getElementById('initialBalance').value) || 0,
+                    points: 0,
+                    accountStatus: 'active',
+                    createdAt: new Date().toISOString(),
+                    lastLogin: null,
+                    referralCode: null,
+                    referredByAgent: currentUser.email
+                };
+                
+                await addDoc(collection(db, 'users'), newPlayer);
+                
+                showToast('Player created successfully!', 'success');
+                closeModal('createPlayerModal');
+                this.reset();
+                
+                // Reload data
+                await loadAgentData(currentUser);
+                
+            } catch (error) {
+                console.error('Error creating player:', error);
+                showToast('Error creating player', 'error');
+            }
+        });
+
+        // View player details
+        function viewPlayerDetails(playerId) {
+            // Implementation for viewing player details
+            showToast('Player details feature coming soon!', 'info');
+        }
+
+        // Modal functions
+        function showModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+            
+            // Auto-generate names when auto-create modal opens
+            if (modalId === 'autoCreateModal') {
+                generatePlayerNames();
+            }
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        // Show toast notification
+        function showToast(message, type = 'info') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = `toast ${type} show`;
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Show section
+        function showSection(sectionName) {
+            // Hide all sections
+            document.querySelectorAll('section').forEach(section => {
+                section.classList.add('hidden');
+            });
+
+            // Show selected section
+            const targetSection = document.getElementById(sectionName);
+            if (targetSection) {
+                targetSection.classList.remove('hidden');
+            }
+
+            // Update nav buttons
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            const activeBtn = document.querySelector(`[onclick="showSection('${sectionName}')"]`);
+            if (activeBtn) {
+                activeBtn.classList.add('active');
+            }
+        }
+
+        // Generate referral code
+        function generateReferralCode() {
+            return 'KG' + Math.random().toString(36).substr(2, 6).toUpperCase();
+        }
+
+        // Logout
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                auth.signOut().then(() => {
+                    window.location.href = 'index.html';
+                }).catch((error) => {
+                    console.error('Logout error:', error);
+                    showToast('Logout failed', 'error');
+                });
+            }
+        }
+
+        // Close modals when clicking outside
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.remove('active');
+                }
+            });
+        });
+
+        // Initialize
+        checkAuth();
+    </script>
+</body>
+</html>

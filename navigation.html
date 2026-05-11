@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KayaGaming NetPlay - Platform Navigation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #0A0A0A 0%, #1A1A1A 100%);
+            color: #FFFFFF;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-container {
+            width: 100%;
+            max-width: 800px;
+            padding: 2rem;
+        }
+
+        .nav-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .nav-logo {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1rem;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            padding: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-title {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-subtitle {
+            color: #808080;
+            font-size: 1.1rem;
+        }
+
+        .panels-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .panel-card {
+            background: #1A1A1A;
+            border: 1px solid #333333;
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .panel-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #FFD700, #FFA500);
+        }
+
+        .panel-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(255, 215, 0, 0.15);
+            border-color: #FFD700;
+        }
+
+        .panel-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 1.5rem;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0A0A0A;
+        }
+
+        .admin-icon {
+            background: linear-gradient(135deg, #F44336, #E91E63);
+        }
+
+        .agent-icon {
+            background: linear-gradient(135deg, #2196F3, #03A9F4);
+        }
+
+        .player-icon {
+            background: linear-gradient(135deg, #4CAF50, #66BB6A);
+        }
+
+        .login-icon {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+        }
+
+        .panel-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #FFD700;
+        }
+
+        .panel-description {
+            color: #B0B0B0;
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
+        }
+
+        .panel-features {
+            text-align: left;
+            margin-bottom: 1.5rem;
+        }
+
+        .panel-features ul {
+            list-style: none;
+        }
+
+        .panel-features li {
+            color: #808080;
+            margin-bottom: 0.5rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .panel-features li::before {
+            content: '>';
+            position: absolute;
+            left: 0;
+            color: #FFD700;
+        }
+
+        .panel-btn {
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            border: none;
+            border-radius: 8px;
+            color: #0A0A0A;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .panel-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(255, 215, 0, 0.2);
+        }
+
+        .access-info {
+            background: #2A2A2A;
+            border: 1px solid #333333;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .access-info h3 {
+            color: #FFD700;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .access-credentials {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .credential-item {
+            background: #1A1A1A;
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid #333333;
+        }
+
+        .credential-label {
+            color: #808080;
+            font-size: 0.8rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .credential-value {
+            color: #FFD700;
+            font-family: monospace;
+            font-weight: 600;
+        }
+
+        .separator {
+            text-align: center;
+            color: #808080;
+            margin: 2rem 0;
+            position: relative;
+        }
+
+        .separator::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: #333333;
+        }
+
+        .separator span {
+            background: #0A0A0A;
+            padding: 0 1rem;
+            position: relative;
+        }
+    </style>
+</head>
+<body>
+    <div class="nav-container">
+        <div class="nav-header">
+            <div class="nav-logo">
+                <svg width="76" height="76" viewBox="0 0 76 76" fill="none">
+                    <circle cx="38" cy="38" r="36" fill="#0A0A0A"/>
+                    <text x="38" y="32" font-family="Arial" font-size="14" font-weight="bold" fill="#FFD700" text-anchor="middle">KGA</text>
+                    <text x="38" y="48" font-family="Arial" font-size="16" font-weight="bold" fill="#FFD700" text-anchor="middle">PLAY</text>
+                </svg>
+            </div>
+            <h1 class="nav-title">KayaGaming NetPlay</h1>
+            <p class="nav-subtitle">Separate Platform Panels</p>
+        </div>
+
+        <div class="panels-grid">
+            <!-- Login Panel -->
+            <div class="panel-card" onclick="window.location.href='index.html'">
+                <div class="panel-icon login-icon">
+                    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+                        <polyline points="10 17 15 12 10 7"></polyline>
+                        <line x1="15" y1="12" x2="3" y2="12"></line>
+                    </svg>
+                </div>
+                <h2 class="panel-title">Login</h2>
+                <p class="panel-description">User registration and authentication system</p>
+                <div class="panel-features">
+                    <ul>
+                        <li>User registration</li>
+                        <li>Role-based login</li>
+                        <li>Account creation</li>
+                        <li>Session management</li>
+                    </ul>
+                </div>
+                <button class="panel-btn">Go to Login</button>
+            </div>
+
+            <!-- Admin Panel -->
+            <div class="panel-card" onclick="window.location.href='admin-panel.html'">
+                <div class="panel-icon admin-icon">
+                    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2"></path>
+                    </svg>
+                </div>
+                <h2 class="panel-title">Admin Panel</h2>
+                <p class="panel-description">Complete system administration and management</p>
+                <div class="panel-features">
+                    <ul>
+                        <li>User management</li>
+                        <li>Transaction approval</li>
+                        <li>System settings</li>
+                        <li>Reports & analytics</li>
+                    </ul>
+                </div>
+                <button class="panel-btn">Go to Admin</button>
+            </div>
+
+            <!-- Agent Panel -->
+            <div class="panel-card" onclick="window.location.href='agent-panel.html'">
+                <div class="panel-icon agent-icon">
+                    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="9" cy="7" r="4"></circle>
+                        <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                    </svg>
+                </div>
+                <h2 class="panel-title">Agent Panel</h2>
+                <p class="panel-description">Player management and commission tracking</p>
+                <div class="panel-features">
+                    <ul>
+                        <li>Player creation</li>
+                        <li>Credit transfers</li>
+                        <li>Commission tracking</li>
+                        <li>Performance reports</li>
+                    </ul>
+                </div>
+                <button class="panel-btn">Go to Agent</button>
+            </div>
+
+            <!-- Player Panel -->
+            <div class="panel-card" onclick="window.location.href='player-panel.html'">
+                <div class="panel-icon player-icon">
+                    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                    </svg>
+                </div>
+                <h2 class="panel-title">Player Panel</h2>
+                <p class="panel-description">Gaming dashboard and wallet management</p>
+                <div class="panel-features">
+                    <ul>
+                        <li>Wallet operations</li>
+                        <li>Point redemption</li>
+                        <li>Game lobby</li>
+                        <li>Transaction history</li>
+                    </ul>
+                </div>
+                <button class="panel-btn">Go to Player</button>
+            </div>
+        </div>
+
+        <div class="separator">
+            <span>Default Access Credentials</span>
+        </div>
+
+        <div class="access-info">
+            <h3>System Access</h3>
+            <div class="access-credentials">
+                <div class="credential-item">
+                    <div class="credential-label">Admin Email</div>
+                    <div class="credential-value">admin@kayagaming.com</div>
+                </div>
+                <div class="credential-item">
+                    <div class="credential-label">Admin Password</div>
+                    <div class="credential-value">admin123</div>
+                </div>
+                <div class="credential-item">
+                    <div class="credential-label">Agent Email</div>
+                    <div class="credential-value">agent@kayagaming.com</div>
+                </div>
+                <div class="credential-item">
+                    <div class="credential-label">Agent Password</div>
+                    <div class="credential-value">agent123</div>
+                </div>
+                <div class="credential-item">
+                    <div class="credential-label">Player Email</div>
+                    <div class="credential-value">player@kayagaming.com</div>
+                </div>
+                <div class="credential-item">
+                    <div class="credential-label">Player Password</div>
+                    <div class="credential-value">player123</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

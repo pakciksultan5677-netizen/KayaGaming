@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KayaGaming NetPlay - Premium Gaming Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #D5E2FA;
+            --secondary-color: #8B5CF6;
+            --accent-color: #FFD700;
+            --success-color: #10B981;
+            --warning-color: #F59E0B;
+            --error-color: #EF4444;
+            --dark-bg: #131524;
+            --card-bg: #1E1E2E;
+            --text-primary: #FFFFFF;
+            --text-secondary: #9CA3AF;
+            --border-color: #2D3748;
+            --gradient-primary: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            --gradient-card: linear-gradient(135deg, var(--card-bg), #2D3748);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--dark-bg);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Loading Screen */
+        .loading-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--dark-bg);
+            z-index: 9999;
+        }
+
+        .loading-content {
+            text-align: center;
+            z-index: 10;
+        }
+
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid var(--primary-color);
+            border-top: 4px solid transparent;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            margin-top: 1rem;
+            font-size: 1.2rem;
+            color: var(--text-primary);
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(19, 21, 25, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+            padding: 0.75rem 1.5rem;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .nav-logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.8rem;
+            color: var(--text-primary);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-link.active {
+            color: var(--text-primary);
+            background: var(--accent-color);
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+            font-weight: bold;
+        }
+
+        .user-dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            min-width: 200px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            z-index: 1001;
+        }
+
+        .dropdown-item {
+            padding: 0.75rem 1rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            display: block;
+            transition: all 0.3s ease;
+        }
+
+        .dropdown-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-primary);
+        }
+
+        /* Main Content */
+        .main-container {
+            margin-top: 5rem;
+            padding: 0 1.5rem;
+            min-height: calc(100vh - 5rem);
+        }
+
+        .hero-section {
+            background: var(--gradient-card);
+            padding: 4rem 2rem;
+            border-radius: 20px;
+            margin-bottom: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-title {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-hero {
+            padding: 1rem 2rem;
+            background: var(--gradient-primary);
+            border: none;
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-hero:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(213, 46, 72, 0.4);
+        }
+
+        .btn-secondary-hero {
+            background: transparent;
+            border: 2px solid var(--accent-color);
+            color: var(--text-primary);
+        }
+
+        .btn-secondary-hero:hover {
+            background: var(--accent-color);
+            transform: translateY(-3px);
+        }
+
+        /* Floating Elements */
+        .floating-elements {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 100;
+        }
+
+        .floating-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            border: none;
+            color: var(--text-primary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 10px 30px rgba(213, 46, 72, 0.3);
+            transition: all 0.3s ease;
+            margin-bottom: 1rem;
+        }
+
+        .floating-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 40px rgba(213, 46, 72, 0.5);
+        }
+
+        /* Cards */
+        .card {
+            background: var(--gradient-card);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .game-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .game-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent 30%, rgba(213, 46, 72, 0.1) 50%, transparent 70%);
+            transform: translateY(100%);
+            transition: all 0.3s ease;
+        }
+
+        .game-card:hover::before {
+            transform: translateY(0);
+        }
+
+        .game-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 1rem;
+            border-radius: 12px;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+            font-size: 1.5rem;
+        }
+
+        .game-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .game-provider {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .game-players {
+            color: var(--success-color);
+            font-size: 0.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Stats */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--gradient-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Features Section */
+        .features-section {
+            margin-bottom: 3rem;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: var(--gradient-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 1rem;
+            border-radius: 12px;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+            font-size: 1.5rem;
+        }
+
+        .feature-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-description {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--card-bg);
+            border-top: 1px solid var(--border-color);
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-link:hover {
+            color: var(--accent-color);
+        }
+
+        .copyright {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-container {
+                padding: 0.5rem 1rem;
+            }
+
+            .hero-section {
+                padding: 2rem 1rem;
+            }
+
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-container">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <div class="loading-text">Loading KayaGaming NetPlay...</div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <div class="nav-logo">KG</div>
+                <span>KayaGaming NetPlay</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#games" class="nav-link">Games</a>
+                <a href="#promotions" class="nav-link">Promotions</a>
+                <a href="#vip" class="nav-link">VIP</a>
+            </div>
+            <div class="user-menu">
+                <div class="user-dropdown">
+                    <div class="user-avatar">U</div>
+                    <div class="dropdown-content">
+                        <a href="#profile" class="dropdown-item">Profile</a>
+                        <a href="#wallet" class="dropdown-item">Wallet</a>
+                        <a href="#history" class="dropdown-item">History</a>
+                        <a href="#settings" class="dropdown-item">Settings</a>
+                        <a href="#" onclick="logout()" class="dropdown-item">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-container">
+        <!-- Hero Section -->
+        <section id="home" class="hero-section">
+            <div class="hero-content">
+                <h1 class="hero-title">Welcome to KayaGaming NetPlay</h1>
+                <p class="hero-subtitle">Your Premium Gaming Destination</p>
+                <div class="hero-buttons">
+                    <a href="#games" class="btn-hero">Play Now</a>
+                    <a href="#register" class="btn-hero btn-secondary-hero">Register</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Games Section -->
+        <section id="games" class="hidden">
+            <div class="card-header">
+                <h2 class="card-title">Popular Games</h2>
+            </div>
+            <div class="card-grid">
+                <div class="game-card" onclick="launchGame('slots')">
+                    <div class="game-icon">🎰</div>
+                    <h3 class="game-title">Mega Slots</h3>
+                    <p class="game-provider">Pragmatic Play</p>
+                    <p class="game-players">12,345 playing</p>
+                </div>
+                <div class="game-card" onclick="launchGame('casino')">
+                    <div class="game-icon">🎲</div>
+                    <h3 class="game-title">Live Casino</h3>
+                    <p class="game-provider">Evolution Gaming</p>
+                    <p class="game-players">8,765 playing</p>
+                </div>
+                <div class="game-card" onclick="launchGame('sports')">
+                    <div class="game-icon">⚽</div>
+                    <h3 class="game-title">Sports Betting</h3>
+                    <p class="game-provider">SBOBET</p>
+                    <p class="game-players">5,432 playing</p>
+                </div>
+                <div class="game-card" onclick="launchGame('poker')">
+                    <div class="game-icon">🃏</div>
+                    <h3 class="game-title">Poker Room</h3>
+                    <p class="game-provider">IDN Poker</p>
+                    <p class="game-players">3,210 playing</p>
+                </div>
+                <div class="game-card" onclick="launchGame('fishing')">
+                    <div class="game-icon">🎣</div>
+                    <h3 class="game-title">Fishing Games</h3>
+                    <p class="game-provider">Joker Gaming</p>
+                    <p class="game-players">2,876 playing</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Promotions Section -->
+        <section id="promotions" class="hidden">
+            <div class="card-header">
+                <h2 class="card-title">Hot Promotions</h2>
+            </div>
+            <div class="card">
+                <div style="text-align: center; padding: 2rem;">
+                    <h3 style="color: var(--accent-color); margin-bottom: 1rem;">🎉 Welcome Bonus 200%</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">Get 200% bonus on your first deposit up to RM 1,000</p>
+                    <button class="btn-hero" onclick="claimBonus('welcome')">Claim Now</button>
+                </div>
+                <div style="text-align: center; padding: 2rem; border-top: 1px solid var(--border-color); margin-top: 2rem;">
+                    <h3 style="color: var(--success-color); margin-bottom: 1rem;">🔥 Daily Check-in Bonus</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">Login daily and earn RM 5-50 every day!</p>
+                    <button class="btn-hero" onclick="claimBonus('daily')">Check In Now</button>
+                </div>
+                <div style="text-align: center; padding: 2rem; border-top: 1px solid var(--border-color); margin-top: 2rem;">
+                    <h3 style="color: var(--warning-color); margin-bottom: 1rem;">⚡ VIP Loyalty Program</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">Earn points and unlock exclusive VIP rewards and privileges</p>
+                    <button class="btn-hero" onclick="showSection('vip')">Learn More</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIP Section -->
+        <section id="vip" class="hidden">
+            <div class="card-header">
+                <h2 class="card-title">VIP Membership</h2>
+            </div>
+            <div class="card-grid">
+                <div class="card">
+                    <h3 style="color: var(--accent-color); margin-bottom: 1rem;">👑 Bronze VIP</h3>
+                    <p style="color: var(--text-secondary);">Deposit: RM 100 - 999</p>
+                    <p style="color: var(--text-secondary);">Benefits: 5% rebate, weekly bonus</p>
+                </div>
+                <div class="card">
+                    <h3 style="color: var(--success-color); margin-bottom: 1rem;">🥈 Silver VIP</h3>
+                    <p style="color: var(--text-secondary);">Deposit: RM 1,000 - 4,999</p>
+                    <p style="color: var(--text-secondary);">Benefits: 8% rebate, monthly bonus, priority support</p>
+                </div>
+                <div class="card">
+                    <h3 style="color: var(--warning-color); margin-bottom: 1rem;">🏆 Gold VIP</h3>
+                    <p style="color: var(--text-secondary);">Deposit: RM 5,000 - 9,999</p>
+                    <p style="color: var(--text-secondary);">Benefits: 10% rebate, exclusive tournaments, personal manager</p>
+                </div>
+                <div class="card">
+                    <h3 style="color: var(--error-color); margin-bottom: 1rem;">💎 Diamond VIP</h3>
+                    <p style="color: var(--text-secondary);">Deposit: RM 10,000+</p>
+                    <p style="color: var(--text-secondary);">Benefits: 15% rebate, VIP events, highest priority</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section id="stats" class="hidden">
+            <div class="card-header">
+                <h2 class="card-title">Platform Statistics</h2>
+            </div>
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-value">25,678</div>
+                    <div class="stat-label">Total Players</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">RM 2.5M</div>
+                    <div class="stat-label">Total Wagered</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">RM 1.8M</div>
+                    <div class="stat-label">Total Won</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">98.5%</div>
+                    <div class="stat-label">Payout Rate</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Floating Elements -->
+    <div class="floating-elements">
+        <button class="floating-btn" onclick="toggleLiveChat()" title="Live Chat">💬</button>
+        <button class="floating-btn" onclick="scrollToTop()" title="Scroll to Top">⬆️</button>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#about" class="footer-link">About Us</a>
+                <a href="#contact" class="footer-link">Contact</a>
+                <a href="#terms" class="footer-link">Terms & Conditions</a>
+                <a href="#privacy" class="footer-link">Privacy Policy</a>
+                <a href="#responsible" class="footer-link">Responsible Gaming</a>
+            </div>
+            <div class="copyright">
+                © 2024 KayaGaming NetPlay. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize
+        let currentUser = null;
+        let isLoggedIn = false;
+
+        // Page loading
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                document.getElementById('loadingScreen').style.display = 'none';
+                initializeApp();
+            }, 1500);
+        });
+
+        // Initialize app
+        function initializeApp() {
+            // Check for existing session
+            const savedUser = localStorage.getItem('kayagamingUser');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                isLoggedIn = true;
+                updateUserInterface();
+            }
+
+            // Setup routing
+            setupRouting();
+            setupEventListeners();
+        }
+
+        // Setup routing
+        function setupRouting() {
+            const hash = window.location.hash || '#home';
+            showSection(hash.substring(1));
+            
+            // Update nav active state
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === hash) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Navigation
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const href = this.getAttribute('href');
+                    window.location.hash = href;
+                });
+            });
+
+            // User dropdown
+            const userDropdown = document.querySelector('.user-dropdown');
+            if (userDropdown) {
+                userDropdown.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const dropdown = this.querySelector('.dropdown-content');
+                    dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+                });
+            }
+
+            // Close dropdown when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!e.target.closest('.user-dropdown')) {
+                    document.querySelector('.dropdown-content').style.display = 'none';
+                }
+            });
+        }
+
+        // Show section
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('main > section').forEach(section => {
+                section.classList.add('hidden');
+            });
+
+            // Show selected section
+            const targetSection = document.getElementById(sectionId);
+            if (targetSection) {
+                targetSection.classList.remove('hidden');
+                targetSection.classList.add('fade-in');
+            }
+        }
+
+        // Update user interface
+        function updateUserInterface() {
+            if (isLoggedIn && currentUser) {
+                // Update user avatar
+                const userAvatar = document.querySelector('.user-avatar');
+                if (userAvatar) {
+                    userAvatar.textContent = currentUser.username ? currentUser.username.charAt(0).toUpperCase() : 'U';
+                }
+
+                // Show user menu, hide register button
+                document.querySelector('.user-menu').style.display = 'flex';
+                const registerBtn = document.querySelector('.btn-secondary-hero');
+                if (registerBtn) {
+                    registerBtn.style.display = 'none';
+                }
+            } else {
+                // Hide user menu, show register button
+                document.querySelector('.user-menu').style.display = 'none';
+                const registerBtn = document.querySelector('.btn-secondary-hero');
+                if (registerBtn) {
+                    registerBtn.style.display = 'inline-block';
+                }
+            }
+        }
+
+        // Mock game launch
+        function launchGame(gameType) {
+            if (!isLoggedIn) {
+                showLoginModal();
+                return;
+            }
+
+            // Mock game launch
+            const gameUrls = {
+                'slots': 'https://games.example.com/slots',
+                'casino': 'https://games.example.com/casino',
+                'sports': 'https://games.example.com/sports',
+                'poker': 'https://games.example.com/poker',
+                'fishing': 'https://games.example.com/fishing'
+            };
+
+            // Show loading and redirect
+            showLoading();
+            setTimeout(() => {
+                hideLoading();
+                window.open(gameUrls[gameType], '_blank');
+            }, 1000);
+        }
+
+        // Mock bonus claim
+        function claimBonus(type) {
+            if (!isLoggedIn) {
+                showLoginModal();
+                return;
+            }
+
+            // Mock bonus claim
+            const bonuses = {
+                'welcome': { amount: 200, type: 'deposit', minDeposit: 1000 },
+                'daily': { amount: 50, type: 'checkin' }
+            };
+
+            const bonus = bonuses[type];
+            showNotification(`Bonus claimed: ${bonus.amount} ${bonus.type}`, 'success');
+        }
+
+        // Show login modal
+        function showLoginModal() {
+            // Create modal dynamically
+            const modal = document.createElement('div');
+            modal.className = 'loading-container';
+            modal.innerHTML = `
+                <div class="loading-content" style="background: var(--card-bg); padding: 2rem; border-radius: 16px; max-width: 400px;">
+                    <h2 style="color: var(--text-primary); margin-bottom: 1.5rem;">Login Required</h2>
+                    <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">Please login to access this feature</p>
+                    <div style="display: flex; gap: 1rem;">
+                        <input type="email" placeholder="Email" style="flex: 1; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: 8px; background: var(--dark-bg); color: var(--text-primary);">
+                        <input type="password" placeholder="Password" style="flex: 1; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: 8px; background: var(--dark-bg); color: var(--text-primary);">
+                    </div>
+                    <button onclick="mockLogin()" style="flex: 1; padding: 0.75rem; background: var(--gradient-primary); border: none; border-radius: 8px; color: var(--text-primary); cursor: pointer;">Login</button>
+                </div>
+            `;
+            document.body.appendChild(modal);
+
+            // Close modal on outside click
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    document.body.removeChild(modal);
+                }
+            });
+        }
+
+        // Mock login
+        function mockLogin() {
+            const email = document.querySelector('input[type="email"]').value;
+            const password = document.querySelector('input[type="password"]').value;
+
+            if (email && password) {
+                currentUser = {
+                    id: Date.now(),
+                    username: email.split('@')[0],
+                    email: email,
+                    balance: 1000,
+                    level: 'silver',
+                    points: 500
+                };
+
+                localStorage.setItem('kayagamingUser', JSON.stringify(currentUser));
+                isLoggedIn = true;
+
+                // Close modal
+                const modal = document.querySelector('.loading-container');
+                if (modal) {
+                    document.body.removeChild(modal);
+                }
+
+                updateUserInterface();
+                showNotification('Login successful!', 'success');
+            }
+        }
+
+        // Show notification
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: ${type === 'success' ? 'var(--success-color)' : 'var(--accent-color)'};
+                color: var(--text-primary);
+                padding: 1rem 1.5rem;
+                border-radius: 8px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+                z-index: 10000;
+                animation: fadeInUp 0.3s ease-out;
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.parentNode.removeChild(notification);
+                }
+            }, 3000);
+        }
+
+        // Toggle live chat
+        function toggleLiveChat() {
+            showNotification('Live chat feature coming soon!', 'info');
+        }
+
+        // Scroll to top
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Loading functions
+        function showLoading() {
+            document.getElementById('loadingScreen').style.display = 'flex';
+        }
+
+        function hideLoading() {
+            document.getElementById('loadingScreen').style.display = 'none';
+        }
+
+        // Logout
+        function logout() {
+            localStorage.removeItem('kayagamingUser');
+            currentUser = null;
+            isLoggedIn = false;
+            updateUserInterface();
+            showNotification('Logged out successfully', 'success');
+            window.location.hash = '#home';
+        }
+    </script>
+</body>
+</html>
